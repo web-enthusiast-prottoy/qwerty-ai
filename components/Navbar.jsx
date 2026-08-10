@@ -10,10 +10,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 const NAV_LINKS = [
     { href: '/services', label: 'Services' },
-    { href: '/capabilities', label: 'Capabilities' },
-    { href: '/services#process', label: 'Our Process' },
-    { href: '/#who-we-help', label: 'Who we help' },
-    { href: '/#contact', label: 'Contact' }
+    { href: '/who-we-help', label: 'Who We Help' },
+    { href: '/services#training', label: 'AI Training' },
+    { href: '/#insights', label: 'Insights' },
+    { href: '/about', label: 'About' }
 ];
 
 export default function Navbar() {
