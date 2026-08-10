@@ -4,48 +4,9 @@ import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import SplitText from '@/components/SplitText';
 
 gsap.registerPlugin(ScrollTrigger);
-
-function SplitText({ children, mode = 'words', className = '', as: Tag = 'span', lineClass = '' }) {
-    const text = typeof children === 'string' ? children : '';
-
-    if (mode === 'chars') {
-        return (
-            <Tag className={className}>
-                {text.split('').map((char, i) => (
-                    <span key={i} className="split-mask">
-                        <span className={`split-inner ${lineClass}`} data-split-char>
-                            {char === ' ' ? '\u00A0' : char}
-                        </span>
-                    </span>
-                ))}
-            </Tag>
-        );
-    }
-
-    if (mode === 'words') {
-        const words = text.split(/(\s+)/); // keep spaces
-        return (
-            <Tag className={className}>
-                {words.map((word, i) => {
-                    if (/^\s+$/.test(word)) {
-                        return <span key={i} className="split-space">&nbsp;</span>;
-                    }
-                    return (
-                        <span key={i} className="split-mask">
-                            <span className={`split-inner ${lineClass}`} data-split-word>
-                                {word}
-                            </span>
-                        </span>
-                    );
-                })}
-            </Tag>
-        );
-    }
-
-    return <Tag className={className}>{children}</Tag>;
-}
 
 const Manifesto = () => {
     const sectionRef = useRef(null);

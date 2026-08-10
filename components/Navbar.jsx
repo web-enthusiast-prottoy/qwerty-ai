@@ -1,20 +1,23 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const NAV_LINKS = [
-    { href: '#services', label: 'Services' },
-    { href: '#who-we-help', label: 'Who we help' },
-    { href: '#ai-training', label: 'AI Training' },
-    { href: '#insights', label: 'Insights' },
-    { href: '#about', label: 'About' }
+    { href: '/services', label: 'Services' },
+    { href: '/capabilities', label: 'Capabilities' },
+    { href: '/services#process', label: 'Our Process' },
+    { href: '/#who-we-help', label: 'Who we help' },
+    { href: '/#contact', label: 'Contact' }
 ];
 
 export default function Navbar() {
+    const pathname = usePathname();
     const navRef = useRef(null);
     const overlayRef = useRef(null);
     const burgerRef = useRef(null);
@@ -231,7 +234,7 @@ export default function Navbar() {
         <>
             <header className="nav_component" ref={navRef}>
                 <div className="nav_container">
-                    <a href="#" className="nav_brand" aria-label="qwertyAI home">
+                    <Link href="/" className="nav_brand" aria-label="qwertyAI home">
                         <span className="nav_logo-mark">
                             <span className="nav_logo-q">Q</span>
                             <span className="nav_logo-ai">AI</span>
@@ -240,23 +243,30 @@ export default function Navbar() {
                             <span className="nav_wordmark-text">qwerty</span>
                             <span className="nav_wordmark-accent">AI</span>
                         </span>
-                    </a>
+                    </Link>
 
                     <nav className="nav_menu" aria-label="Primary">
-                        {NAV_LINKS.map((link) => (
-                            <a key={link.href} href={link.href} className="nav_link">
-                                <span className="nav_link-text">{link.label}</span>
-                                <span className="nav_link-line"></span>
-                            </a>
-                        ))}
+                        {NAV_LINKS.map((link) => {
+                            const isActive = pathname === link.href;
+                            return (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    className={`nav_link ${isActive ? 'is-active' : ''}`.trim()}
+                                >
+                                    <span className="nav_link-text">{link.label}</span>
+                                    <span className="nav_link-line"></span>
+                                </Link>
+                            );
+                        })}
                     </nav>
 
                     <div className="nav_right">
                         <div className="nav_cta-wrapper">
-                            <a href="#contact" className="button is-small">
+                            <Link href="/#contact" className="button is-small">
                                 <span className="button_text">Get audit</span>
                                 <ArrowIcon />
-                            </a>
+                            </Link>
                         </div>
                         <div
                             className="nav_burger"
@@ -277,16 +287,16 @@ export default function Navbar() {
             <div className="nav_overlay" id="nav-overlay" ref={overlayRef} aria-hidden="true">
                 <nav className="nav_overlay-menu" aria-label="Mobile">
                     {NAV_LINKS.map((link, i) => (
-                        <a key={link.href} href={link.href} className="nav_overlay-link">
+                        <Link key={link.href} href={link.href} className="nav_overlay-link">
                             <span className="nav_overlay-index">{String(i + 1).padStart(2, '0')}</span>
                             <span className="nav_overlay-text">{link.label}</span>
-                        </a>
+                        </Link>
                     ))}
                 </nav>
-                <a href="#contact" className="button nav_overlay-cta">
+                <Link href="/#contact" className="button nav_overlay-cta">
                     <span className="button_text">Get audit</span>
                     <ArrowIcon className="is-medium" />
-                </a>
+                </Link>
             </div>
         </>
     );

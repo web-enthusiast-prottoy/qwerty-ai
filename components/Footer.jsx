@@ -95,14 +95,13 @@ export default function Footer() {
             if (letters && letters.length > 0) {
                 gsap.fromTo(
                     letters,
-                    { y: 60, opacity: 0, scaleY: 0.7 },
+                    { y: '120%', opacity: 0 },
                     {
-                        y: 0,
+                        y: '0%',
                         opacity: 1,
-                        scaleY: 1,
-                        duration: 0.9,
-                        stagger: 0.04,
-                        ease: 'power4.out',
+                        duration: 0.85,
+                        stagger: 0.035,
+                        ease: 'expo.out',
                         scrollTrigger: {
                             trigger: '.footer_brand_display',
                             start: 'top 90%'
@@ -111,20 +110,6 @@ export default function Footer() {
                 );
             }
 
-            // Equalizer Bars Animation
-            const eqBars = footerRef.current?.querySelectorAll('.footer_eq_bar');
-            if (eqBars && eqBars.length > 0) {
-                eqBars.forEach((bar, idx) => {
-                    gsap.to(bar, {
-                        scaleY: 'random(0.2, 1)',
-                        duration: 'random(0.4, 0.9)',
-                        repeat: -1,
-                        yoyo: true,
-                        ease: 'sine.inOut',
-                        delay: idx * 0.05
-                    });
-                });
-            }
         }, footerRef);
 
         return () => ctx.revert();
@@ -139,7 +124,7 @@ export default function Footer() {
         }
     };
 
-    const bigTitleLetters = 'QWERTY AI'.split('');
+    const bigTitleLetters = 'qwerty AI'.split('');
 
     return (
         <footer className="section_footer" ref={footerRef} id="footer">
@@ -247,20 +232,14 @@ export default function Footer() {
                             </div>
                         </div>
 
-                        {/* Giant Kinetic Display Banner */}
                         <div className="footer_brand_display" ref={brandTextRef}>
                             <div className="footer_brand_display_inner">
                                 {bigTitleLetters.map((char, index) => (
-                                    <span key={index} className="footer_letter">
-                                        {char === ' ' ? '\u00A0' : char}
+                                    <span key={index} className="footer_letter_mask">
+                                        <span className="footer_letter">
+                                            {char === ' ' ? '\u00A0' : char}
+                                        </span>
                                     </span>
-                                ))}
-                            </div>
-                            
-                            {/* Equalizer Wave Pattern Accent */}
-                            <div className="footer_eq_container" aria-hidden="true">
-                                {Array.from({ length: 48 }).map((_, i) => (
-                                    <span key={i} className="footer_eq_bar" />
                                 ))}
                             </div>
                         </div>
@@ -269,7 +248,7 @@ export default function Footer() {
                         <div className="footer_bottom">
                             <div className="footer_bottom_left">
                                 <span className="footer_copyright">
-                                    © {new Date().getFullYear()} QWERTY AI LTD. ALL RIGHTS RESERVED.
+                                    © {new Date().getFullYear()} qwerty AI LTD. ALL RIGHTS RESERVED.
                                 </span>
                             </div>
 
