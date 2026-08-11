@@ -12,7 +12,7 @@ const NAV_LINKS = [
     { href: '/services', label: 'Services' },
     { href: '/who-we-help', label: 'Who We Help' },
     { href: '/services#training', label: 'AI Training' },
-    { href: '/#insights', label: 'Insights' },
+    { href: '/our-approach', label: 'Our Approach' },
     { href: '/about', label: 'About' }
 ];
 
