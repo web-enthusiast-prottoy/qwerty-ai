@@ -44,6 +44,19 @@ export const viewport = {
 export default function RootLayout({ children }) {
     return (
         <html lang="en" className={`js-enabled ${outfit.variable}`}>
+            <head>
+                <script async src="https://www.googletagmanager.com/gtag/js?id=G-EMFFRXY3N4"></script>
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: `
+                            window.dataLayer = window.dataLayer || [];
+                            function gtag(){dataLayer.push(arguments);}
+                            gtag('js', new Date());
+                            gtag('config', 'G-EMFFRXY3N4');
+                        `
+                    }}
+                />
+            </head>
             <body suppressHydrationWarning>
                 <div className="page-wrapper">
                     <Navbar />

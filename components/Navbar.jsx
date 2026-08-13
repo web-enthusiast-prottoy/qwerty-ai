@@ -154,7 +154,12 @@ export default function Navbar() {
 
                 links.forEach((link) => {
                     const line = link.querySelector('.nav_link-line');
+                    
+                    // If it's active, we want to make sure it's visible, but we can rely on CSS for that
+                    // However, we prevent hover out from hiding it
+                    
                     const onEnter = () => {
+                        if (link.classList.contains('is-active')) return;
                         gsap.fromTo(
                             line,
                             { scaleX: 0, transformOrigin: 'left center' },
@@ -162,6 +167,7 @@ export default function Navbar() {
                         );
                     };
                     const onLeave = () => {
+                        if (link.classList.contains('is-active')) return;
                         gsap.to(line, {
                             scaleX: 0,
                             transformOrigin: 'right center',

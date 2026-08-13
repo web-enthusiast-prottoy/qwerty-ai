@@ -279,13 +279,14 @@ export default function ComingSoon() {
 
                 {/* Hero Headline */}
                 <h1 className="coming-soon_minimal-heading">
-                    THE FUTURE OF <br />
-                    <span className="coming-soon_gradient-text">ENTERPRISE AI</span> <br />
-                    IS COMMENCING.
+                    AI SHOULD MAKE YOUR <br />
+                    BUSINESS <span className="text-signal">MORE MONEY.</span>
                 </h1>
 
                 <p className="coming-soon_minimal-subtext">
-                    Launching September 1, 2026. Autonomous agent systems & enterprise automation.
+                    qwertyAI helps businesses use AI to save time, reduce costs, increase capacity and make more money.<br />
+                    We find the opportunity, build the system and keep improving it.<br />
+                    Launching 1 September 2026
                 </p>
 
                 {/* September 1, 2026 Live Countdown */}
@@ -314,10 +315,10 @@ export default function ComingSoon() {
                 {/* Priority Waitlist Form */}
                 <div className="coming-soon_waitlist-card coming-soon_waitlist-card--minimal">
                     <h2 className="coming-soon_waitlist-title">
-                        Request Priority Access & AI Audit
+                        Be first to put AI to work.
                     </h2>
                     <p className="coming-soon_waitlist-sub">
-                        Join over <strong className="text-signal">1,480+ ambitious leaders</strong> receiving early access to our autonomous agent frameworks.
+                        Join the launch list for <strong className="text-signal">practical AI ideas</strong>, qwertyAI updates and priority access to our first consultation slots.
                     </p>
 
                     {subStatus === 'success' ? (
@@ -335,7 +336,7 @@ export default function ComingSoon() {
                             <div className="coming-soon_input-wrapper">
                                 <input
                                     type="email"
-                                    placeholder="enter.your@company.com"
+                                    placeholder="work email address"
                                     value={email}
                                     onChange={(e) => {
                                         setEmail(e.target.value);
@@ -353,7 +354,7 @@ export default function ComingSoon() {
                                         <span className="coming-soon_spinner" />
                                     ) : (
                                         <>
-                                            <span>JOIN VIP QUEUE</span>
+                                            <span>Join The Launch List</span>
                                             <svg width="14" height="14" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M2.5 6H9.5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                                                 <path d="M6 2.5L9.5 6L6 9.5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
@@ -368,6 +369,148 @@ export default function ComingSoon() {
                         </form>
                     )}
                 </div>
+            </div>
+
+            {/* Capabilities Section */}
+            <div className="coming-soon_capabilities-section">
+                
+                {/* Section Top Gradient Border */}
+                <div className="coming-soon_capabilities-divider" />
+
+                {/* Section Header */}
+                <div className="coming-soon_capabilities-header">
+                    <h2 style={{ fontSize: 'var(--heading--h2-size)', fontWeight: 300, color: 'var(--color--bone)', letterSpacing: 'var(--tracking--tight)', marginBottom: '0.75rem' }}>
+                        How We Deliver AI That Works.
+                    </h2>
+                    <p style={{ color: 'var(--color--ash)', fontSize: 'var(--text-size--regular)', lineHeight: 1.6 }}>
+                        From initial feasibility audits to custom system engineering and continuous optimization.
+                    </p>
+                </div>
+
+                {/* 3-Stage Cards Grid */}
+                <div className="coming-soon_capabilities-grid">
+                    
+                    {/* Stage 01: FIND IT */}
+                    <div className="coming-soon_capability-card">
+                        <div className="coming-soon_capability-glow" />
+                        
+                        <div>
+                            {/* Professional Animated SVG: AI Audit Radar & Opportunity Scanner */}
+                            <div className="coming-soon_capability-icon-box">
+                                <svg width="200" height="70" viewBox="0 0 200 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <line x1="20" y1="35" x2="180" y2="35" stroke="rgba(240, 237, 232, 0.08)" strokeWidth="1" strokeDasharray="3 3" />
+                                    <line x1="100" y1="10" x2="100" y2="60" stroke="rgba(240, 237, 232, 0.08)" strokeWidth="1" strokeDasharray="3 3" />
+                                    <circle cx="100" cy="35" r="22" stroke="rgba(240, 237, 232, 0.1)" strokeWidth="1" />
+                                    <circle cx="100" cy="35" r="10" stroke="rgba(200, 255, 0, 0.2)" strokeWidth="1" />
+                                    <circle cx="55" cy="25" r="3.5" fill="#7a7a8a" />
+                                    <circle cx="145" cy="45" r="3.5" fill="#7a7a8a" />
+                                    <circle cx="100" cy="35" r="4" fill="#c8ff00" />
+                                    <circle cx="100" cy="35" r="12" stroke="#c8ff00" strokeWidth="1" opacity="0.6">
+                                        <animate attributeName="r" values="4;24;4" dur="3s" repeatCount="indefinite" />
+                                        <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" repeatCount="indefinite" />
+                                    </circle>
+                                    <line x1="20" y1="10" x2="20" y2="60" stroke="#c8ff00" strokeWidth="1.5" opacity="0.7">
+                                        <animate attributeName="x1" values="20;180;20" dur="4s" repeatCount="indefinite" />
+                                        <animate attributeName="x2" values="20;180;20" dur="4s" repeatCount="indefinite" />
+                                    </line>
+                                </svg>
+                            </div>
+
+                            <h3 className="coming-soon_capability-title">
+                                FIND IT
+                            </h3>
+                            <p className="coming-soon_capability-desc">
+                                AI audits, strategy and opportunity identification.
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* Stage 02: BUILD IT */}
+                    <div className="coming-soon_capability-card">
+                        <div className="coming-soon_capability-glow" />
+                        
+                        <div>
+                            {/* Professional Animated SVG: AI Orchestration Node & System Pipeline */}
+                            <div className="coming-soon_capability-icon-box">
+                                <svg width="200" height="70" viewBox="0 0 200 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M30 35H80M120 35H170" stroke="rgba(240, 237, 232, 0.15)" strokeWidth="1.5" />
+                                    <path d="M30 35Q55 15 80 35T130 35" stroke="rgba(200, 255, 0, 0.25)" strokeWidth="1" strokeDasharray="3 3" fill="none" />
+                                    <rect x="15" y="23" width="24" height="24" rx="4" fill="#111116" stroke="rgba(240, 237, 232, 0.2)" strokeWidth="1.5" />
+                                    <circle cx="27" cy="35" r="3" fill="#7a7a8a" />
+                                    <rect x="80" y="19" width="40" height="32" rx="6" fill="#08080a" stroke="#c8ff00" strokeWidth="1.5" />
+                                    <circle cx="100" cy="35" r="5" fill="#c8ff00" opacity="0.8">
+                                        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+                                    </circle>
+                                    <rect x="161" y="23" width="24" height="24" rx="4" fill="#111116" stroke="rgba(240, 237, 232, 0.2)" strokeWidth="1.5" />
+                                    <path d="M169 31L177 39M177 31L169 39" stroke="#c8ff00" strokeWidth="1.5" strokeLinecap="round" />
+                                    <circle cx="0" cy="0" r="3" fill="#c8ff00">
+                                        <animateMotion dur="2s" repeatCount="indefinite" path="M30 35H80" keyTimes="0; 1" keySplines="0.25 0.1 0.25 1" calcMode="spline" />
+                                        <animate attributeName="opacity" values="0; 1; 1; 0" keyTimes="0; 0.1; 0.9; 1" dur="2s" repeatCount="indefinite" />
+                                    </circle>
+                                    <circle cx="0" cy="0" r="3" fill="#f0ede8">
+                                        <animateMotion dur="2s" begin="0.8s" repeatCount="indefinite" path="M120 35H170" keyTimes="0; 1" keySplines="0.25 0.1 0.25 1" calcMode="spline" />
+                                        <animate attributeName="opacity" values="0; 1; 1; 0" keyTimes="0; 0.1; 0.9; 1" dur="2s" begin="0.8s" repeatCount="indefinite" />
+                                    </circle>
+                                </svg>
+                            </div>
+
+                            <h3 className="coming-soon_capability-title">
+                                BUILD IT
+                            </h3>
+                            <p className="coming-soon_capability-desc">
+                                Automation, AI assistants, integrations and knowledge systems.
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* Stage 03: IMPROVE IT */}
+                    <div className="coming-soon_capability-card">
+                        <div className="coming-soon_capability-glow" />
+                        
+                        <div>
+                            {/* Professional Animated SVG: Continuous Optimisation Metric & SLA Monitor */}
+                            <div className="coming-soon_capability-icon-box">
+                                <svg width="200" height="70" viewBox="0 0 200 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <line x1="20" y1="52" x2="180" y2="52" stroke="rgba(240, 237, 232, 0.1)" strokeWidth="1.5" strokeLinecap="round" />
+                                    <rect x="35" y="32" width="6" height="20" rx="1.5" fill="rgba(240, 237, 232, 0.2)">
+                                        <animate attributeName="height" values="20;32;20" dur="2.4s" repeatCount="indefinite" />
+                                        <animate attributeName="y" values="32;20;32" dur="2.4s" repeatCount="indefinite" />
+                                    </rect>
+                                    <rect x="50" y="24" width="6" height="28" rx="1.5" fill="rgba(240, 237, 232, 0.3)">
+                                        <animate attributeName="height" values="28;16;28" dur="2.8s" repeatCount="indefinite" />
+                                        <animate attributeName="y" values="24;36;24" dur="2.8s" repeatCount="indefinite" />
+                                    </rect>
+                                    <rect x="65" y="18" width="6" height="34" rx="1.5" fill="#c8ff00">
+                                        <animate attributeName="height" values="34;40;34" dur="2s" repeatCount="indefinite" />
+                                        <animate attributeName="y" values="18;12;18" dur="2s" repeatCount="indefinite" />
+                                    </rect>
+                                    <path d="M85 45Q115 15 145 35T185 20" stroke="#c8ff00" strokeWidth="2" strokeLinecap="round" fill="none" />
+                                    <circle cx="0" cy="0" r="3.5" fill="#c8ff00">
+                                        <animateMotion dur="2.6s" repeatCount="indefinite" path="M85 45Q115 15 145 35T185 20" keyTimes="0; 1" keySplines="0.25 0.1 0.25 1" calcMode="spline" />
+                                        <animate attributeName="opacity" values="0; 1; 1; 0" keyTimes="0; 0.1; 0.9; 1" dur="2.6s" repeatCount="indefinite" />
+                                    </circle>
+                                </svg>
+                            </div>
+
+                            <h3 className="coming-soon_capability-title">
+                                IMPROVE IT
+                            </h3>
+                            <p className="coming-soon_capability-desc">
+                                Training, maintenance, optimisation and ongoing AI support.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                {/* Location Telemetry Footer Bar */}
+                <div className="coming-soon_location-bar">
+                    <span className="coming-soon_location-dot" />
+                    <span>Based in Maidstone, Kent</span>
+                    <span style={{ color: 'rgba(200, 255, 0, 0.4)' }}>•</span>
+                    <span style={{ color: 'rgba(240, 237, 232, 0.9)' }}>Working with businesses across the UK</span>
+                </div>
+
             </div>
         </div>
     );
