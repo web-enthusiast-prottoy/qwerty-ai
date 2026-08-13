@@ -43,7 +43,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
     return (
-        <html lang="en" className={`js-enabled ${outfit.variable}`}>
+        <html lang="en" suppressHydrationWarning className={`js-enabled ${outfit.variable}`}>
             <head>
                 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EMFFRXY3N4"></script>
                 <script
