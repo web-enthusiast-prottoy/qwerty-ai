@@ -1,0 +1,40 @@
+# ============================================================
+# Qwerty AI — Hostinger LiteSpeed/Apache Cache Control
+# ============================================================
+# This file is copied into out/ by Next.js static export.
+# It forces Hostinger's LiteSpeed server to always serve
+# fresh HTML pages without caching stale versions.
+# ============================================================
+
+# Disable caching for HTML pages so Hostinger always serves
+# the latest deployed version after every GitHub push
+<FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+</FilesMatch>
+
+# Allow long-term caching for versioned JS/CSS assets
+# (these have content hashes in filenames so they're always unique)
+<FilesMatch "\.(js|css|woff2|woff|ttf|png|jpg|jpeg|svg|ico|webp)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+
+# Enable mod_headers if available
+<IfModule mod_headers.c>
+    # Already handled above
+</IfModule>
+
+# Handle Next.js client-side routing for trailing slash pages
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # If the request is for a file or directory that exists, serve it directly
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Try /path/index.html for clean URLs
+    RewriteCond %{REQUEST_FILENAME}/index.html -f
+    RewriteRule ^(.*)$ $1/index.html [L]
+</IfModule>
