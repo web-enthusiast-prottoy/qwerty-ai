@@ -18,6 +18,11 @@ const NAV_LINKS = [
 
 export default function Navbar() {
     const pathname = usePathname();
+
+    if (pathname === '/_not-found' || pathname === '/404') {
+        return null;
+    }
+
     const navRef = useRef(null);
     const overlayRef = useRef(null);
     const burgerRef = useRef(null);

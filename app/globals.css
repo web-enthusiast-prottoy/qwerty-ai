@@ -5495,6 +5495,14 @@ body.has-coming-soon .nav_overlay {
     50% { opacity: 0.4; }
 }
 
+/* Hide Navbar on Coming Soon & 404 Pages */
+body.has-coming-soon .nav_component,
+body.has-coming-soon .nav_overlay,
+body.has-404-page .nav_component,
+body.has-404-page .nav_overlay {
+    display: none !important;
+}
+
 /* Top Navigation Bar for Coming Soon */
 .coming-soon_top-bar {
     width: 100%;
@@ -5544,24 +5552,12 @@ body.has-coming-soon .nav_overlay {
     background-color: rgba(240, 237, 232, 0.06);
     color: var(--color--signal, #c8ff00);
     transition: background-color 0.3s ease, transform 0.3s ease;
-    animation: csScrollBounce 2s infinite;
 }
 
 .coming-soon_scroll-btn:hover .coming-soon_scroll-icon {
     background-color: var(--color--signal, #c8ff00);
     color: var(--color--obsidian, #08080a);
-}
-
-@keyframes csScrollBounce {
-    0%, 20%, 50%, 80%, 100% {
-        transform: translateY(0);
-    }
-    40% {
-        transform: translateY(4px);
-    }
-    60% {
-        transform: translateY(2px);
-    }
+    transform: translateY(2px);
 }
 
 .coming-soon_confetti-canvas {
