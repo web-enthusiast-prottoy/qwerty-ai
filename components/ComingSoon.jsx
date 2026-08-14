@@ -14,6 +14,11 @@ export default function ComingSoon() {
 
     const canvasRef = useRef(null);
     const confettiCanvasRef = useRef(null);
+    const capabilitiesRef = useRef(null);
+
+    const scrollToCapabilities = () => {
+        capabilitiesRef.current?.scrollIntoView({ behavior: 'smooth' });
+    };
 
     // Hide main navbar on body when Coming Soon is mounted
     useEffect(() => {
@@ -369,10 +374,24 @@ export default function ComingSoon() {
                         </form>
                     )}
                 </div>
+
+                {/* Minimal Scroll Down Button Indicator */}
+                <button 
+                    onClick={scrollToCapabilities}
+                    className="coming-soon_scroll-btn"
+                    aria-label="Scroll to services"
+                >
+                    <span>Explore Services</span>
+                    <span className="coming-soon_scroll-icon">
+                        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 2V8M5 8L2 5M5 8L8 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                    </span>
+                </button>
             </div>
 
             {/* Capabilities Section */}
-            <div className="coming-soon_capabilities-section">
+            <div ref={capabilitiesRef} className="coming-soon_capabilities-section">
                 
                 {/* Section Top Gradient Border */}
                 <div className="coming-soon_capabilities-divider" />
