@@ -5495,13 +5495,25 @@ body.has-coming-soon .nav_overlay {
     50% { opacity: 0.4; }
 }
 
+/* Top Navigation Bar for Coming Soon */
+.coming-soon_top-bar {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 50;
+}
+
 /* Minimal Scroll Down Button */
 .coming-soon_scroll-btn {
-    margin-top: 2.5rem;
+    margin-top: 0;
     display: inline-flex;
     align-items: center;
     gap: 0.625rem;
-    padding: 0.625rem 1.25rem;
+    padding: 0.5rem 1rem;
     background-color: var(--color--surface, #111116);
     border: 1px solid var(--color--border, rgba(240, 237, 232, 0.12));
     border-radius: 2rem;
@@ -5512,7 +5524,7 @@ body.has-coming-soon .nav_overlay {
     text-transform: uppercase;
     cursor: pointer;
     transition: all 0.3s ease;
-    z-index: 10;
+    z-index: 50;
 }
 
 .coming-soon_scroll-btn:hover {

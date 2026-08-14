@@ -274,12 +274,27 @@ export default function ComingSoon() {
 
             {/* Main Centered Minimal Container */}
             <div className="coming-soon_minimal-container">
-                {/* Brand Logo */}
-                <div className="coming-soon_minimal-brand">
-                    <span className="coming-soon_brand-mark">Q</span>
-                    <span className="coming-soon_brand-name">
-                        qwerty<span className="text-signal">AI</span>
-                    </span>
+                {/* Top Navigation Bar with Logo & Right-Aligned Scroll Button */}
+                <div className="coming-soon_top-bar">
+                    <div className="coming-soon_minimal-brand" style={{ marginBottom: 0 }}>
+                        <span className="coming-soon_brand-mark">Q</span>
+                        <span className="coming-soon_brand-name">
+                            qwerty<span className="text-signal">AI</span>
+                        </span>
+                    </div>
+
+                    <button 
+                        onClick={scrollToCapabilities}
+                        className="coming-soon_scroll-btn"
+                        aria-label="Scroll to services"
+                    >
+                        <span>Explore Services</span>
+                        <span className="coming-soon_scroll-icon">
+                            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 2V8M5 8L2 5M5 8L8 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        </span>
+                    </button>
                 </div>
 
                 {/* Hero Headline */}
@@ -374,20 +389,6 @@ export default function ComingSoon() {
                         </form>
                     )}
                 </div>
-
-                {/* Minimal Scroll Down Button Indicator */}
-                <button 
-                    onClick={scrollToCapabilities}
-                    className="coming-soon_scroll-btn"
-                    aria-label="Scroll to services"
-                >
-                    <span>Explore Services</span>
-                    <span className="coming-soon_scroll-icon">
-                        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M5 2V8M5 8L2 5M5 8L8 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                    </span>
-                </button>
             </div>
 
             {/* Capabilities Section */}
