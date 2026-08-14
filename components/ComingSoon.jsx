@@ -525,7 +525,10 @@ export default function ComingSoon() {
 
                 {/* Location Telemetry Footer Bar */}
                 <div className="coming-soon_location-bar">
-                    <span className="coming-soon_location-dot" />
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color--signal, #c8ff00)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="coming-soon_location-icon" style={{ animation: 'coming-soon-pulse 2s infinite' }}>
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
                     <span>Based in Maidstone, Kent</span>
                     <span style={{ color: 'rgba(200, 255, 0, 0.4)' }}>•</span>
                     <span style={{ color: 'rgba(240, 237, 232, 0.9)' }}>Working with businesses across the UK</span>

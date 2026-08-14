@@ -5482,14 +5482,6 @@ body.has-coming-soon .nav_overlay {
     text-transform: uppercase;
 }
 
-.coming-soon_location-dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background-color: var(--color--signal, #c8ff00);
-    box-shadow: 0 0 8px var(--color--signal, #c8ff00);
-    animation: coming-soon-pulse 2s infinite;
-}
 
 @keyframes coming-soon-pulse {
     0%, 100% { opacity: 1; }
