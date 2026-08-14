@@ -343,6 +343,7 @@ a {
     padding-right: var(--button--padding-x);
     background-color: var(--color--signal);
     color: var(--color--obsidian);
+    font-family: var(--font--family-main);
     font-size: var(--text-size--regular);
     font-weight: var(--weight--medium);
     line-height: var(--leading--snug);
