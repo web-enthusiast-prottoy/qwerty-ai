@@ -177,6 +177,15 @@ p {
     margin: 0;
 }
 
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
 img {
     display: block;
     max-width: 100%;
