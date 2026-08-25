@@ -7267,28 +7267,21 @@ body.has-404-page .nav_overlay {
     padding: 0 var(--space--24);
 }
 
-/* Step Badge above title */
-.ac_step_badge {
-    display: inline-flex;
-    align-items: baseline;
-    gap: var(--space--4);
-    font-family: var(--font--family-mono, monospace);
-    font-size: 0.75rem;
-    letter-spacing: var(--tracking--widest);
+/* Huge Hairline Outline Step Number above title */
+.ac_huge_num {
+    display: block;
+    font-family: var(--font--family-main);
+    font-size: clamp(3.5rem, 7vw, 5.5rem);
+    font-weight: var(--weight--bold);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color--signal);
     margin-bottom: var(--space--16);
-    line-height: 1;
+    opacity: 0.85;
+    user-select: none;
 }
 
-.ac_step_num {
-    color: var(--color--signal);
-    font-weight: var(--weight--semibold);
-}
-
-.ac_step_total {
-    color: var(--color--ash);
-    opacity: 0.5;
-    font-size: 0.6875rem;
-}
 
 .ac_panel_title {
     font-size: clamp(1.875rem, 3.6vw, 3.25rem);
