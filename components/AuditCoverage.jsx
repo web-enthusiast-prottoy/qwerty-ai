@@ -75,10 +75,6 @@ export default function AuditCoverage() {
             const el = stageRef.current?.querySelector(`[data-panel="${i}"]`);
             if (el) gsap.set(el, { yPercent: 80, opacity: 0, scale: 0.96 });
         });
-
-        // first panel visible
-        const firstBg = stageRef.current?.querySelector('[data-bg="0"]');
-        if (firstBg) gsap.set(firstBg, { opacity: 1, scale: 1 });
     }, []);
 
     useEffect(() => {
@@ -108,13 +104,8 @@ export default function AuditCoverage() {
 
         /* ── DESKTOP: pinned scroll-reveal ─── */
         const N            = PILLARS.length;
-        const panels       = gsap.utils.toArray('.ac_panel',  stageRef.current);
-        const bgNums       = gsap.utils.toArray('.ac_bg_num', stageRef.current);
+        const panels       = gsap.utils.toArray('.ac_panel', stageRef.current);
         const progressLine = stageRef.current.querySelector('.ac_progress_line');
-
-        // Initial states: all bg nums invisible except first
-        gsap.set(bgNums.slice(1), { opacity: 0, scale: 0.92 });
-        gsap.set(bgNums[0],       { opacity: 1, scale: 1 });
 
         const STEP_PX = window.innerHeight; // one full viewport per pillar
 
@@ -156,20 +147,6 @@ export default function AuditCoverage() {
                 { yPercent: 70, opacity: 0, scale: 0.96 },
                 { yPercent: 0,  opacity: 1, scale: 1, duration: 0.55, ease: 'power3.out' },
                 t + 0.4
-            );
-
-            /* ── Background number crossfade with depth scale ── */
-            tl.to(bgNums[i], {
-                opacity: 0,
-                scale: 1.08,
-                duration: 0.35,
-                ease: 'power2.in',
-            }, t + 0.05);
-
-            tl.fromTo(bgNums[i + 1],
-                { opacity: 0, scale: 0.92 },
-                { opacity: 1, scale: 1, duration: 0.45, ease: 'power2.out' },
-                t + 0.45
             );
         }
 
@@ -215,19 +192,6 @@ export default function AuditCoverage() {
 
                             {/* ── Centered Content Area ── */}
                             <div className="ac_center_content">
-                                {/* Ghost background numbers (centered behind content) */}
-                                <div className="ac_bg_nums" aria-hidden="true">
-                                    {PILLARS.map((p, i) => (
-                                        <span
-                                            key={p.id}
-                                            className="ac_bg_num"
-                                            data-bg={i}
-                                        >
-                                            {p.num}
-                                        </span>
-                                    ))}
-                                </div>
-
                                 {/* Panels — absolutely stacked & centered */}
                                 <div className="ac_panels">
                                     {PILLARS.map((p, i) => (
@@ -237,16 +201,21 @@ export default function AuditCoverage() {
                                             data-panel={i}
                                             aria-hidden={i !== 0}
                                         >
+                                            {/* Clean Step Indicator */}
+                                            <div className="ac_step_badge">
+                                                <span className="ac_step_num">{p.num}</span>
+                                                <span className="ac_step_total">/ 07</span>
+                                            </div>
+
                                             {/* Title */}
                                             <h3 className="ac_panel_title">{p.title}</h3>
 
                                             {/* Body */}
                                             <p className="ac_panel_body">{p.body}</p>
 
-                                            {/* Deliverable Tag with arrow after text */}
+                                            {/* Deliverable Tag with arrow in between key and value */}
                                             <div className="ac_deliverable_tag">
                                                 <span className="ac_del_key">Deliverable</span>
-                                                <span className="ac_del_val">{p.deliverable}</span>
                                                 <svg
                                                     className="ac_del_arrow"
                                                     width="14" height="14"
@@ -257,6 +226,7 @@ export default function AuditCoverage() {
                                                     <path d="M2.917 7h8.166" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                                                     <path d="M7 2.917L11.083 7 7 11.083" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                                                 </svg>
+                                                <span className="ac_del_val">{p.deliverable}</span>
                                             </div>
                                         </article>
                                     ))}

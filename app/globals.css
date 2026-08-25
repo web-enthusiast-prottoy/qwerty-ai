@@ -7245,32 +7245,6 @@ body.has-404-page .nav_overlay {
     overflow: hidden;
 }
 
-/* Ghost large numbers — centered behind active panel */
-.ac_bg_nums {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    user-select: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.ac_bg_num {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: clamp(14rem, 32vw, 24rem);
-    font-weight: var(--weight--bold);
-    line-height: 1;
-    letter-spacing: -0.04em;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(240, 237, 232, 0.05);
-    opacity: 0;
-    filter: drop-shadow(0 0 40px rgba(200, 255, 0, 0.04));
-}
-
 /* Stacked panels — centered */
 .ac_panels {
     position: absolute;
@@ -7291,6 +7265,29 @@ body.has-404-page .nav_overlay {
     max-width: 640px;
     margin: 0 auto;
     padding: 0 var(--space--24);
+}
+
+/* Step Badge above title */
+.ac_step_badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space--4);
+    font-family: var(--font--family-mono, monospace);
+    font-size: 0.75rem;
+    letter-spacing: var(--tracking--widest);
+    margin-bottom: var(--space--16);
+    line-height: 1;
+}
+
+.ac_step_num {
+    color: var(--color--signal);
+    font-weight: var(--weight--semibold);
+}
+
+.ac_step_total {
+    color: var(--color--ash);
+    opacity: 0.5;
+    font-size: 0.6875rem;
 }
 
 .ac_panel_title {
@@ -7315,7 +7312,7 @@ body.has-404-page .nav_overlay {
 .ac_deliverable_tag {
     display: inline-flex;
     align-items: center;
-    gap: var(--space--12);
+    gap: var(--space--10);
     padding: 10px var(--space--24);
     background: rgba(240, 237, 232, 0.025);
     border: 1px solid rgba(240, 237, 232, 0.08);
@@ -7341,13 +7338,6 @@ body.has-404-page .nav_overlay {
     flex-shrink: 0;
 }
 
-.ac_del_val {
-    font-size: var(--text-size--regular);
-    font-weight: var(--weight--medium);
-    color: var(--color--bone);
-    letter-spacing: var(--tracking--tight);
-}
-
 .ac_del_arrow {
     color: var(--color--signal);
     opacity: 0.7;
@@ -7356,9 +7346,17 @@ body.has-404-page .nav_overlay {
 }
 
 .ac_deliverable_tag:hover .ac_del_arrow {
-    transform: translateX(4px);
+    transform: translateX(3px);
     opacity: 1;
 }
+
+.ac_del_val {
+    font-size: var(--text-size--regular);
+    font-weight: var(--weight--medium);
+    color: var(--color--bone);
+    letter-spacing: var(--tracking--tight);
+}
+
 
 
 /* CTA row */
