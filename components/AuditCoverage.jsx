@@ -115,16 +115,13 @@ export default function AuditCoverage() {
 
         /* ── DESKTOP: pinned scroll-reveal ─── */
         const N            = PILLARS.length;
-        const panels       = gsap.utils.toArray('.ac_panel',   stageRef.current);
-        const bgNums       = gsap.utils.toArray('.ac_bg_num',  stageRef.current);
-        const navDots      = gsap.utils.toArray('.ac_nav_dot', stageRef.current);
+        const panels       = gsap.utils.toArray('.ac_panel',  stageRef.current);
+        const bgNums       = gsap.utils.toArray('.ac_bg_num', stageRef.current);
         const progressLine = stageRef.current.querySelector('.ac_progress_line');
 
         // Initial states: all bg nums invisible except first (set in layout effect)
         gsap.set(bgNums.slice(1), { opacity: 0 });
         gsap.set(bgNums[0],       { opacity: 1 });
-        gsap.set(navDots[0],      { scaleX: 1, opacity: 1, backgroundColor: 'var(--color--signal)' });
-        gsap.set(navDots.slice(1),{ scaleX: 0, opacity: 0 });
 
         const STEP_PX = window.innerHeight; // one full viewport per pillar
 
@@ -170,21 +167,6 @@ export default function AuditCoverage() {
             /* ── Background number crossfade ── */
             tl.to(bgNums[i],     { opacity: 0, duration: 0.3 }, t + 0.05);
             tl.to(bgNums[i + 1], { opacity: 1, duration: 0.4 }, t + 0.48);
-
-            /* ── Nav dot: deactivate current ── */
-            tl.to(navDots[i], {
-                scaleX:   0,
-                opacity:  0,
-                duration: 0.25,
-            }, t + 0.1);
-
-            /* ── Nav dot: activate next ── */
-            tl.fromTo(
-                navDots[i + 1],
-                { scaleX: 0, opacity: 0, backgroundColor: 'var(--color--signal)' },
-                { scaleX: 1, opacity: 1, duration: 0.3  },
-                t + 0.55
-            );
         }
 
         return () => {
@@ -213,24 +195,12 @@ export default function AuditCoverage() {
                     <div className="padding-global ac_layout">
                         <div className="container-large ac_inner">
 
-                            {/* ── Left column: section meta + nav strip ── */}
+                            {/* ── Left column: section meta ── */}
                             <div className="ac_left">
                                 <div className="ac_left_top">
                                     <p className="ac_eyebrow">AI Readiness Audit</p>
                                     <h2 className="ac_section_title">What we<br />evaluate</h2>
                                 </div>
-
-                                {/* Nav dots strip — one per pillar */}
-                                <div className="ac_nav_strip" aria-hidden="true">
-                                    {PILLARS.map((p, i) => (
-                                        <span key={p.id} className="ac_nav_dot" />
-                                    ))}
-                                </div>
-
-                                <p className="ac_left_count">
-                                    <span className="ac_count_signal">07</span>
-                                    {' '}evaluation areas
-                                </p>
                             </div>
 
                             {/* ── Right column: stacked content panels ── */}
@@ -257,21 +227,36 @@ export default function AuditCoverage() {
                                             data-panel={i}
                                             aria-hidden={i !== 0}
                                         >
-                                            {/* Area label + step */}
+                                            {/* Area label */}
                                             <div className="ac_panel_meta">
                                                 <span className="ac_panel_area">{p.area}</span>
-                                                <span className="ac_panel_step">{p.num} / 07</span>
                                             </div>
 
-                                            {/* The title does the heavy lifting */}
+                                            {/* Title */}
                                             <h3 className="ac_panel_title">{p.title}</h3>
 
+                                            {/* Body */}
                                             <p className="ac_panel_body">{p.body}</p>
 
-                                            {/* Single deliverable — clean, no badge */}
-                                            <div className="ac_deliverable">
-                                                <span className="ac_del_label">Deliverable —</span>
-                                                <span className="ac_del_value">{p.deliverable}</span>
+                                            {/* Deliverable Card */}
+                                            <div className="ac_deliverable_card">
+                                                <div className="ac_del_header">
+                                                    <span className="ac_del_pulse" aria-hidden="true" />
+                                                    <span className="ac_del_badge">Audit Output</span>
+                                                </div>
+                                                <div className="ac_del_content">
+                                                    <span className="ac_del_title">{p.deliverable}</span>
+                                                    <svg
+                                                        className="ac_del_arrow"
+                                                        width="16" height="16"
+                                                        viewBox="0 0 16 16"
+                                                        fill="none"
+                                                        aria-hidden="true"
+                                                    >
+                                                        <path d="M3.333 8h9.334" stroke="currentColor" strokeWidth="1.333" strokeLinecap="round" strokeLinejoin="round" />
+                                                        <path d="M8 3.333L12.667 8 8 12.667" stroke="currentColor" strokeWidth="1.333" strokeLinecap="round" strokeLinejoin="round" />
+                                                    </svg>
+                                                </div>
                                             </div>
                                         </article>
                                     ))}

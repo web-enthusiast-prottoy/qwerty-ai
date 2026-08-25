@@ -7171,7 +7171,6 @@ body.has-404-page .nav_overlay {
     justify-content: space-between;
     padding-top: var(--space--64);
     padding-bottom: var(--space--64);
-    border-right: 1px solid var(--color--border);
     padding-right: var(--space--48);
 }
 
@@ -7198,36 +7197,6 @@ body.has-404-page .nav_overlay {
     letter-spacing: var(--tracking--tighter);
     color: var(--color--bone);
     margin: 0;
-}
-
-/* Nav dot strip */
-.ac_nav_strip {
-    display: flex;
-    gap: var(--space--6);
-    align-items: center;
-}
-
-.ac_nav_dot {
-    display: block;
-    height: 1px;
-    width: 20px;
-    background: var(--color--signal);
-    transform-origin: left center;
-    transform: scaleX(0);
-    opacity: 0;
-}
-
-.ac_left_count {
-    font-size: var(--text-size--tiny);
-    letter-spacing: var(--tracking--wide);
-    color: var(--color--ash);
-    margin: 0;
-    text-transform: uppercase;
-}
-
-.ac_count_signal {
-    color: var(--color--signal);
-    font-weight: var(--weight--semibold);
 }
 
 /* Right column */
@@ -7264,7 +7233,6 @@ body.has-404-page .nav_overlay {
     inset: 0;          /* fills .ac_right which now has a natural height from grid */
 }
 
-
 .ac_panel {
     position: absolute;
     inset: 0;
@@ -7290,14 +7258,6 @@ body.has-404-page .nav_overlay {
     font-weight: var(--weight--regular);
 }
 
-.ac_panel_step {
-    font-size: var(--text-size--tiny);
-    letter-spacing: var(--tracking--wide);
-    color: rgba(240, 237, 232, 0.2);
-    font-weight: var(--weight--regular);
-    margin-left: auto;
-}
-
 .ac_panel_title {
     font-size: clamp(1.875rem, 3.6vw, 3.25rem);
     font-weight: var(--weight--light);
@@ -7311,33 +7271,77 @@ body.has-404-page .nav_overlay {
     font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
     line-height: 1.7;
     color: var(--color--ash);
-    margin: 0 0 var(--space--40) 0;
+    margin: 0 0 var(--space--32) 0;
     max-width: 480px;
     font-weight: var(--weight--light);
 }
 
-.ac_deliverable {
+/* Deliverable Card — sleek technical editorial card */
+.ac_deliverable_card {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--space--8);
+    align-self: flex-start;
+    background: linear-gradient(135deg, rgba(200, 255, 0, 0.03) 0%, rgba(17, 17, 22, 0.4) 100%);
+    border: 1px solid rgba(240, 237, 232, 0.08);
+    border-left: 2px solid var(--color--signal);
+    padding: var(--space--12) var(--space--20);
+    border-radius: var(--radius--small, 2px);
+    transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+    backdrop-filter: blur(8px);
+}
+
+.ac_deliverable_card:hover {
+    border-color: rgba(200, 255, 0, 0.3);
+    background: linear-gradient(135deg, rgba(200, 255, 0, 0.06) 0%, rgba(17, 17, 22, 0.7) 100%);
+    transform: translateY(-1px);
+}
+
+.ac_del_header {
     display: flex;
     align-items: center;
     gap: var(--space--8);
-    padding-top: var(--space--24);
-    border-top: 1px solid var(--color--border);
 }
 
-.ac_del_label {
-    font-size: var(--text-size--tiny);
-    letter-spacing: var(--tracking--wide);
+.ac_del_pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color--signal);
+    box-shadow: 0 0 8px var(--color--signal);
+}
+
+.ac_del_badge {
+    font-size: 0.6875rem;
+    font-family: var(--font--family-mono, monospace);
+    letter-spacing: var(--tracking--widest);
     text-transform: uppercase;
     color: var(--color--signal);
-    font-weight: var(--weight--regular);
-    flex-shrink: 0;
+    font-weight: var(--weight--semibold);
 }
 
-.ac_del_value {
+.ac_del_content {
+    display: flex;
+    align-items: center;
+    gap: var(--space--16);
+}
+
+.ac_del_title {
     font-size: var(--text-size--regular);
-    color: var(--color--bone);
     font-weight: var(--weight--medium);
-    letter-spacing: var(--tracking--snug);
+    color: var(--color--bone);
+    letter-spacing: var(--tracking--tight);
+}
+
+.ac_del_arrow {
+    color: var(--color--signal);
+    opacity: 0.8;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.ac_deliverable_card:hover .ac_del_arrow {
+    transform: translateX(3px);
+    opacity: 1;
 }
 
 /* CTA row */
@@ -7422,14 +7426,6 @@ body.has-404-page .nav_overlay {
         font-size: clamp(1.5rem, 6vw, 2rem);
     }
 
-    .ac_nav_strip {
-        display: none;
-    }
-
-    .ac_left_count {
-        align-self: flex-end;
-    }
-
     .ac_right {
         height: auto;
         overflow: visible;
@@ -7477,3 +7473,4 @@ body.has-404-page .nav_overlay {
         align-self: flex-start;
     }
 }
+
