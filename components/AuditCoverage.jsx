@@ -12,7 +12,6 @@ const PILLARS = [
     {
         id: 'strategy',
         num: '01',
-        area: 'Strategy & Operations',
         title: 'Where friction is costing you money',
         body: 'We map every bottleneck — manual handoffs, slow approvals, repeated data entry — and calculate exactly how much capacity and margin each one is consuming.',
         deliverable: 'Operational Friction Heatmap',
@@ -20,7 +19,6 @@ const PILLARS = [
     {
         id: 'workflows',
         num: '02',
-        area: 'Workflow Analysis',
         title: 'Which processes can be automated first',
         body: 'Not every workflow is automatable. We score each one by complexity, data availability, and business impact — so you invest in the right ones.',
         deliverable: 'Task Automation Viability Score',
@@ -28,7 +26,6 @@ const PILLARS = [
     {
         id: 'data',
         num: '03',
-        area: 'Data Infrastructure',
         title: 'Whether your data is actually AI-ready',
         body: 'AI is only as reliable as the information it ingests. We evaluate document quality, knowledge base structure, and record hygiene before any model touches your data.',
         deliverable: 'Vector & Data Ingestion Audit',
@@ -36,7 +33,6 @@ const PILLARS = [
     {
         id: 'systems',
         num: '04',
-        area: 'Systems Architecture',
         title: 'How AI layers onto your existing stack',
         body: 'CRMs, ERPs, internal APIs — we assess every integration point so AI agents connect cleanly without disrupting infrastructure you depend on.',
         deliverable: 'Integration Architecture Topology',
@@ -44,7 +40,6 @@ const PILLARS = [
     {
         id: 'people',
         num: '05',
-        area: 'Team & Adoption',
         title: 'Whether your team will actually use it',
         body: 'Technology fails when people resist it. We assess AI fluency across roles and design practical upskilling pathways tied to real workflows, not generic training.',
         deliverable: 'Team Readiness & Training Blueprint',
@@ -52,7 +47,6 @@ const PILLARS = [
     {
         id: 'governance',
         num: '06',
-        area: 'Security & Compliance',
         title: 'How to deploy AI without exposing your business',
         body: 'GDPR, IP protection, PII scrubbing, human oversight gates — we verify every compliance requirement before a single model is put into production.',
         deliverable: 'AI Governance & Privacy Matrix',
@@ -60,7 +54,6 @@ const PILLARS = [
     {
         id: 'value',
         num: '07',
-        area: 'Commercial Value',
         title: 'What the ROI actually looks like',
         body: 'Every opportunity is ranked by implementation speed, technical feasibility, and projected financial return — giving you a clear go/no-go for every use case.',
         deliverable: 'Commercial ROI & 90-Day Roadmap',
@@ -193,19 +186,17 @@ export default function AuditCoverage() {
                     </div>
 
                     <div className="padding-global ac_layout">
-                        <div className="container-large ac_inner">
+                        <div className="container-medium ac_inner_centered">
 
-                            {/* ── Left column: section meta ── */}
-                            <div className="ac_left">
-                                <div className="ac_left_top">
-                                    <p className="ac_eyebrow">AI Readiness Audit</p>
-                                    <h2 className="ac_section_title">What we<br />evaluate</h2>
-                                </div>
+                            {/* ── Centered Header ── */}
+                            <div className="ac_header_centered">
+                                <p className="ac_eyebrow">AI Readiness Audit</p>
+                                <h2 className="ac_section_title">What We Evaluate</h2>
                             </div>
 
-                            {/* ── Right column: stacked content panels ── */}
-                            <div className="ac_right">
-                                {/* Ghost background numbers */}
+                            {/* ── Centered Content Area ── */}
+                            <div className="ac_center_content">
+                                {/* Ghost background numbers (centered behind content) */}
                                 <div className="ac_bg_nums" aria-hidden="true">
                                     {PILLARS.map((p, i) => (
                                         <span
@@ -218,7 +209,7 @@ export default function AuditCoverage() {
                                     ))}
                                 </div>
 
-                                {/* Panels — absolutely stacked */}
+                                {/* Panels — absolutely stacked & centered */}
                                 <div className="ac_panels">
                                     {PILLARS.map((p, i) => (
                                         <article
@@ -227,36 +218,17 @@ export default function AuditCoverage() {
                                             data-panel={i}
                                             aria-hidden={i !== 0}
                                         >
-                                            {/* Area label */}
-                                            <div className="ac_panel_meta">
-                                                <span className="ac_panel_area">{p.area}</span>
-                                            </div>
-
                                             {/* Title */}
                                             <h3 className="ac_panel_title">{p.title}</h3>
 
                                             {/* Body */}
                                             <p className="ac_panel_body">{p.body}</p>
 
-                                            {/* Deliverable Card */}
-                                            <div className="ac_deliverable_card">
-                                                <div className="ac_del_header">
-                                                    <span className="ac_del_pulse" aria-hidden="true" />
-                                                    <span className="ac_del_badge">Audit Output</span>
-                                                </div>
-                                                <div className="ac_del_content">
-                                                    <span className="ac_del_title">{p.deliverable}</span>
-                                                    <svg
-                                                        className="ac_del_arrow"
-                                                        width="16" height="16"
-                                                        viewBox="0 0 16 16"
-                                                        fill="none"
-                                                        aria-hidden="true"
-                                                    >
-                                                        <path d="M3.333 8h9.334" stroke="currentColor" strokeWidth="1.333" strokeLinecap="round" strokeLinejoin="round" />
-                                                        <path d="M8 3.333L12.667 8 8 12.667" stroke="currentColor" strokeWidth="1.333" strokeLinecap="round" strokeLinejoin="round" />
-                                                    </svg>
-                                                </div>
+                                            {/* Deliverable Tag — clean editorial inline callout */}
+                                            <div className="ac_deliverable_tag">
+                                                <span className="ac_del_key">Deliverable</span>
+                                                <span className="ac_del_divider" aria-hidden="true">•</span>
+                                                <span className="ac_del_val">{p.deliverable}</span>
                                             </div>
                                         </article>
                                     ))}
