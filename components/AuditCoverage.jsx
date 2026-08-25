@@ -73,12 +73,12 @@ export default function AuditCoverage() {
         PILLARS.forEach((_, i) => {
             if (i === 0) return;
             const el = stageRef.current?.querySelector(`[data-panel="${i}"]`);
-            if (el) gsap.set(el, { yPercent: 100, opacity: 0 });
+            if (el) gsap.set(el, { yPercent: 80, opacity: 0, scale: 0.96 });
         });
 
         // first panel visible
         const firstBg = stageRef.current?.querySelector('[data-bg="0"]');
-        if (firstBg) gsap.set(firstBg, { opacity: 1 });
+        if (firstBg) gsap.set(firstBg, { opacity: 1, scale: 1 });
     }, []);
 
     useEffect(() => {
@@ -112,9 +112,9 @@ export default function AuditCoverage() {
         const bgNums       = gsap.utils.toArray('.ac_bg_num', stageRef.current);
         const progressLine = stageRef.current.querySelector('.ac_progress_line');
 
-        // Initial states: all bg nums invisible except first (set in layout effect)
-        gsap.set(bgNums.slice(1), { opacity: 0 });
-        gsap.set(bgNums[0],       { opacity: 1 });
+        // Initial states: all bg nums invisible except first
+        gsap.set(bgNums.slice(1), { opacity: 0, scale: 0.92 });
+        gsap.set(bgNums[0],       { opacity: 1, scale: 1 });
 
         const STEP_PX = window.innerHeight; // one full viewport per pillar
 
@@ -124,7 +124,7 @@ export default function AuditCoverage() {
                 start:   'top top',
                 end:     `+=${(N - 1) * STEP_PX}`,
                 pin:     stageRef.current,
-                scrub:   1,
+                scrub:   1.2,
                 anticipatePin: 1,
             },
         });
@@ -141,25 +141,36 @@ export default function AuditCoverage() {
         for (let i = 0; i < N - 1; i++) {
             const t = i; // timeline position
 
-            /* ── Outgoing panel: clip upward ── */
+            /* ── Outgoing panel: smooth rise & scale out ── */
             tl.to(panels[i], {
-                yPercent: -100,
+                yPercent: -70,
                 opacity:  0,
-                duration: 0.4,
+                scale:    0.96,
+                duration: 0.45,
                 ease:     'power3.in',
             }, t + 0.0);
 
-            /* ── Incoming panel: rise from below ── */
+            /* ── Incoming panel: rise from below with subtle scale up ── */
             tl.fromTo(
                 panels[i + 1],
-                { yPercent: 100, opacity: 0 },
-                { yPercent: 0,   opacity: 1, duration: 0.52, ease: 'power3.out' },
-                t + 0.42
+                { yPercent: 70, opacity: 0, scale: 0.96 },
+                { yPercent: 0,  opacity: 1, scale: 1, duration: 0.55, ease: 'power3.out' },
+                t + 0.4
             );
 
-            /* ── Background number crossfade ── */
-            tl.to(bgNums[i],     { opacity: 0, duration: 0.3 }, t + 0.05);
-            tl.to(bgNums[i + 1], { opacity: 1, duration: 0.4 }, t + 0.48);
+            /* ── Background number crossfade with depth scale ── */
+            tl.to(bgNums[i], {
+                opacity: 0,
+                scale: 1.08,
+                duration: 0.35,
+                ease: 'power2.in',
+            }, t + 0.05);
+
+            tl.fromTo(bgNums[i + 1],
+                { opacity: 0, scale: 0.92 },
+                { opacity: 1, scale: 1, duration: 0.45, ease: 'power2.out' },
+                t + 0.45
+            );
         }
 
         return () => {
@@ -177,12 +188,20 @@ export default function AuditCoverage() {
                 className="ac_wrap"
                 aria-label="What the AI Readiness Audit covers"
             >
-                {/* ── Pinned stage ── */}
+                {/* ── Pinned stage with ambient depth ── */}
                 <div ref={stageRef} className="ac_stage">
 
                     {/* Horizontal progress rule at top */}
                     <div className="ac_progress_track" aria-hidden="true">
                         <div className="ac_progress_line" />
+                    </div>
+
+                    {/* Architectural corner marks for depth */}
+                    <div className="ac_frame_marks" aria-hidden="true">
+                        <span className="ac_tick ac_tick_tl">+</span>
+                        <span className="ac_tick ac_tick_tr">+</span>
+                        <span className="ac_tick ac_tick_bl">+</span>
+                        <span className="ac_tick ac_tick_br">+</span>
                     </div>
 
                     <div className="padding-global ac_layout">
@@ -224,11 +243,20 @@ export default function AuditCoverage() {
                                             {/* Body */}
                                             <p className="ac_panel_body">{p.body}</p>
 
-                                            {/* Deliverable Tag — clean editorial inline callout */}
+                                            {/* Deliverable Tag with arrow after text */}
                                             <div className="ac_deliverable_tag">
                                                 <span className="ac_del_key">Deliverable</span>
-                                                <span className="ac_del_divider" aria-hidden="true">•</span>
                                                 <span className="ac_del_val">{p.deliverable}</span>
+                                                <svg
+                                                    className="ac_del_arrow"
+                                                    width="14" height="14"
+                                                    viewBox="0 0 14 14"
+                                                    fill="none"
+                                                    aria-hidden="true"
+                                                >
+                                                    <path d="M2.917 7h8.166" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                                                    <path d="M7 2.917L11.083 7 7 11.083" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                                                </svg>
                                             </div>
                                         </article>
                                     ))}
