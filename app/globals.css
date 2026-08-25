@@ -2843,6 +2843,21 @@ a {
     margin-bottom: var(--space--48);
 }
 
+.page-hero_actions .button {
+    border-radius: var(--radius--small, 2px);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 0.875rem 1.75rem;
+    min-height: 48px;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space--10);
+    box-sizing: border-box;
+}
+
 .page-hero_metrics-bar {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -2901,7 +2916,22 @@ a {
 @media (max-width: 767px) {
     .page-hero_actions {
         flex-direction: column;
+        align-items: center;
         width: 100%;
+        gap: var(--space--12);
+        margin-bottom: var(--space--32);
+    }
+    .page-hero_actions .button {
+        width: 100%;
+        max-width: 22rem;
+        padding: 0.75rem 1rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        justify-content: center;
+        min-height: 46px;
+        white-space: nowrap;
+        box-sizing: border-box;
     }
     .page-hero_metrics-bar {
         grid-template-columns: 1fr;
@@ -2914,6 +2944,173 @@ a {
     .page-hero_metric-item:not(:last-child) {
         border-bottom: 1px solid var(--color--border);
         padding-bottom: var(--space--16);
+    }
+}
+
+/* ==========================================================================
+   APPROACH PAGE — DECISION FRAMEWORK STRIP (UI/UX PRO MAX)
+   ========================================================================== */
+.approach-decision-wrapper {
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 3;
+}
+
+.approach-decision-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space--20);
+}
+
+.approach-decision-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space--8);
+    padding: 0.35rem 0.85rem;
+    background: rgba(17, 17, 22, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    font-family: var(--font--family-main);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--color--ash);
+    text-transform: uppercase;
+    backdrop-filter: blur(10px);
+}
+
+.approach-decision-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color--signal);
+    box-shadow: 0 0 8px var(--color--signal);
+}
+
+.approach-decision-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space--20);
+    width: 100%;
+    text-align: left;
+}
+
+.approach-decision-card {
+    background: rgba(17, 17, 22, 0.7);
+    border: 1px solid var(--color--border);
+    border-radius: var(--radius--medium, 4px);
+    padding: var(--space--24);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    cursor: default;
+}
+
+.approach-decision-card:hover {
+    border-color: rgba(200, 255, 0, 0.35);
+    background: rgba(22, 22, 29, 0.85);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(200, 255, 0, 0.05);
+}
+
+.approach-decision-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space--16);
+}
+
+.approach-decision-tag-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space--8);
+}
+
+.approach-decision-num {
+    font-family: var(--font--family-main);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color--signal);
+    letter-spacing: -0.01em;
+}
+
+.approach-decision-tag {
+    font-family: var(--font--family-main);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--color--ash);
+    text-transform: uppercase;
+}
+
+.approach-decision-icon-box {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(200, 255, 0, 0.04);
+    border: 1px solid rgba(200, 255, 0, 0.15);
+    border-radius: 4px;
+    color: var(--color--signal);
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.approach-decision-card:hover .approach-decision-icon-box {
+    background: rgba(200, 255, 0, 0.1);
+    border-color: var(--color--signal);
+    transform: scale(1.05);
+}
+
+.approach-decision-title {
+    font-family: var(--font--family-main);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color--bone);
+    margin: 0 0 var(--space--10) 0;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+}
+
+.approach-decision-desc {
+    font-family: var(--font--family-main);
+    font-size: 0.875rem;
+    color: var(--color--ash);
+    line-height: 1.6;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.approach-decision-glow-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--color--signal);
+    transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.approach-decision-card:hover .approach-decision-glow-bar {
+    width: 100%;
+}
+
+@media (max-width: 991px) {
+    .approach-decision-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space--16);
+    }
+    .approach-decision-card {
+        padding: var(--space--20);
     }
 }
 
@@ -6426,6 +6623,909 @@ body.has-404-page .nav_overlay {
         justify-content: space-between;
     }
 }
+
+/* ==========================================================================
+   APPROACH PAGE — MINIMAL 6-STAGE METHODOLOGY & PRINCIPLES (PRO MAX)
+   ========================================================================== */
+
+.section_approach_framework {
+    border-top: none;
+    background-color: var(--color--obsidian);
+    position: relative;
+}
+
+.approach_framework_header {
+    max-width: 76rem;
+    margin-bottom: var(--space--48);
+}
+
+.approach_framework_heading {
+    margin-top: var(--space--16);
+}
+
+.approach_framework_intro {
+    margin-top: var(--space--24);
+    font-size: var(--text-size--large, 1.125rem);
+    line-height: 1.65;
+    color: var(--color--ash);
+    max-width: 52rem;
+}
+
+/* ── Sleek Minimal Tab Strip ────────────────────────────────────────────── */
+.approach_tab_strip_wrapper {
+    margin-bottom: var(--space--32);
+    border-bottom: 1px solid var(--color--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.approach_tab_strip_wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.approach_tab_strip {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space--8);
+    padding: 0;
+    margin: 0;
+}
+
+.approach_tab_button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space--8);
+    padding: 0.875rem 1.25rem;
+    background: transparent;
+    border: none;
+    color: var(--color--ash);
+    font-family: var(--font--family-main);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+    position: relative;
+}
+
+.approach_tab_button:hover {
+    color: var(--color--bone);
+}
+
+.approach_tab_button.is-active {
+    color: var(--color--bone);
+}
+
+.approach_tab_num {
+    font-family: var(--font--family-mono);
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: var(--color--ash);
+    transition: color 0.2s ease;
+}
+
+.approach_tab_button.is-active .approach_tab_num {
+    color: var(--color--signal);
+}
+
+.approach_tab_name {
+    font-weight: 600;
+}
+
+.approach_tab_active_indicator {
+    position: absolute;
+    bottom: -1px;
+    left: 0.5rem;
+    right: 0.5rem;
+    height: 2px;
+    background: var(--color--signal);
+    box-shadow: 0 0 10px rgba(200, 255, 0, 0.6);
+}
+
+/* ── Minimal Active Stage Panel ─────────────────────────────────────────── */
+.approach_tab_viewport {
+    position: relative;
+    margin-bottom: var(--space--32);
+}
+
+.approach_tab_panel {
+    background: rgba(17, 17, 22, 0.6);
+    border: 1px solid var(--color--border);
+    border-radius: var(--radius--small, 2px);
+    padding: var(--space--48);
+    position: relative;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.approach_panel_layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: var(--space--48);
+    align-items: center;
+}
+
+.approach_panel_content {
+    display: flex;
+    flex-direction: column;
+}
+
+.approach_panel_header {
+    margin-bottom: var(--space--16);
+}
+
+.approach_panel_title {
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 700;
+    color: var(--color--bone);
+    letter-spacing: -0.02em;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.approach_panel_lead {
+    font-size: 1.1875rem;
+    font-weight: 500;
+    color: var(--color--bone);
+    line-height: 1.5;
+    margin: 0 0 var(--space--16) 0;
+}
+
+.approach_panel_body {
+    font-size: 0.9375rem;
+    color: var(--color--ash);
+    line-height: 1.7;
+    margin: 0 0 var(--space--24) 0;
+}
+
+.approach_panel_insight {
+    border-left: 2px solid var(--color--signal);
+    padding-left: var(--space--16);
+    margin-top: auto;
+}
+
+.approach_panel_insight p {
+    font-size: 0.875rem;
+    color: var(--color--bone);
+    font-style: italic;
+    line-height: 1.55;
+    margin: 0;
+}
+
+.approach_panel_visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.approach_visual_box {
+    width: 100%;
+    background: rgba(10, 10, 14, 0.95);
+    border: 1px solid var(--color--border);
+    border-radius: var(--radius--small, 2px);
+    padding: var(--space--20);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+}
+
+/* ── Implementation Principles Minimal Grid ─────────────────────────────── */
+.approach_principles_section {
+    margin-top: var(--space--80);
+    padding-top: var(--space--48);
+    border-top: 1px solid var(--color--border);
+}
+
+.approach_principles_header {
+    margin-bottom: var(--space--32);
+}
+
+.approach_principles_title {
+    margin-top: var(--space--12);
+}
+
+.approach_principles_list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space--16);
+}
+
+.approach_principle_item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space--16);
+    padding: var(--space--20);
+    background: rgba(17, 17, 22, 0.4);
+    border: 1px solid var(--color--border);
+    border-radius: var(--radius--small, 2px);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.approach_principle_item:hover {
+    border-color: rgba(200, 255, 0, 0.3);
+    background: rgba(22, 22, 29, 0.6);
+}
+
+.approach_principle_index {
+    font-family: var(--font--family-mono);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color--signal);
+    padding-top: 2px;
+    flex-shrink: 0;
+}
+
+.approach_principle_body {
+    flex-grow: 1;
+}
+
+.approach_principle_name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color--bone);
+    margin: 0 0 var(--space--6) 0;
+    line-height: 1.35;
+}
+
+.approach_principle_text {
+    font-size: 0.84375rem;
+    color: var(--color--ash);
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* ── A Practical First Step Minimal Card ────────────────────────────────── */
+.approach_first_step_card {
+    margin-top: var(--space--64);
+    background: rgba(17, 17, 22, 0.6);
+    border: 1px solid rgba(200, 255, 0, 0.25);
+    border-radius: var(--radius--small, 2px);
+    padding: var(--space--40) var(--space--48);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.approach_first_step_layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space--40);
+}
+
+.approach_first_step_content {
+    max-width: 46rem;
+}
+
+.approach_first_step_title {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+    color: var(--color--bone);
+    margin: var(--space--12) 0 var(--space--12) 0;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.approach_first_step_desc {
+    font-size: var(--text-size--large, 1.125rem);
+    color: var(--color--ash);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.approach_first_step_action {
+    flex-shrink: 0;
+}
+
+.approach_first_step_btn {
+    white-space: nowrap;
+    padding: 0.875rem 1.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    min-height: 48px;
+    border-radius: var(--radius--small, 2px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space--10);
+    box-sizing: border-box;
+}
+
+/* ── Responsive Media Queries ───────────────────────────────────────────── */
+@media (max-width: 991px) {
+    .approach_framework_header {
+        margin-bottom: var(--space--36);
+    }
+    .approach_panel_layout {
+        grid-template-columns: 1fr;
+        gap: var(--space--32);
+    }
+    .approach_tab_panel {
+        padding: var(--space--32);
+    }
+    .approach_visual_box {
+        min-height: unset;
+        aspect-ratio: 440 / 230;
+    }
+    .approach_first_step_layout {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space--24);
+    }
+    .approach_first_step_card {
+        padding: var(--space--32);
+    }
+    .approach_first_step_action {
+        width: 100%;
+    }
+    .approach_first_step_action .button {
+        width: 100%;
+        max-width: 22rem;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 767px) {
+    .approach_tab_strip_wrapper {
+        margin-bottom: var(--space--24);
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 4px;
+    }
+    .approach_tab_strip {
+        gap: var(--space--4);
+    }
+    .approach_tab_button {
+        flex-shrink: 0;
+        scroll-snap-align: start;
+        min-height: 44px;
+        padding: 0.65rem 0.95rem;
+        font-size: 0.8125rem;
+    }
+    .approach_tab_panel {
+        padding: var(--space--24) var(--space--16);
+    }
+    .approach_panel_title {
+        font-size: clamp(1.625rem, 6vw, 2.125rem);
+    }
+    .approach_panel_lead {
+        font-size: 1.0625rem;
+        line-height: 1.5;
+    }
+    .approach_panel_body {
+        font-size: 0.875rem;
+        line-height: 1.65;
+        margin-bottom: var(--space--16);
+    }
+    .approach_panel_insight {
+        padding-left: var(--space--12);
+        margin-top: var(--space--12);
+    }
+    .approach_panel_insight p {
+        font-size: 0.8125rem;
+    }
+    .approach_visual_box {
+        padding: var(--space--8);
+        border-radius: var(--radius--small, 2px);
+        aspect-ratio: 440 / 230;
+    }
+    .approach_principles_section {
+        margin-top: var(--space--48);
+        padding-top: var(--space--32);
+    }
+    .approach_principles_header {
+        margin-bottom: var(--space--20);
+    }
+    .approach_principles_list {
+        grid-template-columns: 1fr;
+        gap: var(--space--12);
+    }
+    .approach_principle_item {
+        padding: var(--space--16);
+        gap: var(--space--12);
+    }
+    .approach_principle_index {
+        font-size: 0.75rem;
+    }
+    .approach_principle_name {
+        font-size: 0.9375rem;
+        line-height: 1.35;
+        margin-bottom: var(--space--4);
+    }
+    .approach_principle_text {
+        font-size: 0.8125rem;
+        line-height: 1.55;
+    }
+    .approach_first_step_card {
+        margin-top: var(--space--40);
+        padding: var(--space--24) var(--space--16);
+    }
+    .approach_first_step_title {
+        font-size: clamp(1.5rem, 5.5vw, 1.875rem);
+        margin: var(--space--8) 0 var(--space--10) 0;
+    }
+    .approach_first_step_desc {
+        font-size: 0.9375rem;
+        line-height: 1.55;
+    }
+    .approach_first_step_action {
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+        margin-top: var(--space--16);
+    }
+    .approach_first_step_btn {
+        width: 100%;
+        max-width: 22rem;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0.75rem 1rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 480px) {
+    .approach_tab_panel {
+        padding: var(--space--20) var(--space--12);
+    }
+    .approach_tab_button {
+        padding: 0.6rem 0.85rem;
+        font-size: 0.75rem;
+    }
+    .approach_panel_title {
+        font-size: 1.5rem;
+    }
+    .approach_panel_lead {
+        font-size: 0.9375rem;
+    }
+    .approach_panel_body {
+        font-size: 0.8125rem;
+    }
+    .approach_first_step_card {
+        padding: var(--space--20) var(--space--12);
+    }
+    .approach_first_step_btn {
+        max-width: 100%;
+        font-size: 0.75rem;
+        padding: 0.75rem 0.85rem;
+    }
+}
+
+/* ==========================================================================
+   AUDIT COVERAGE — 7-PILLAR BENTO GRID & VISUAL MATRIX (CRO PERSPECTIVE)
+   ========================================================================== */
+.section_audit-coverage {
+    position: relative;
+    background: var(--color--obsidian);
+    border-top: 1px solid var(--color--border);
+}
+
+/* ============================================================
+   AUDIT COVERAGE — SCROLL-LOCKED REVEAL
+   ============================================================ */
+
+.section_audit-coverage {
+    /* No vertical padding — pin fills full viewport height */
+}
+
+/* ── Pinned viewport shell ─────────────────────────────────── */
+.audit_pin {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--color--obsidian, #0a0a0f);
+}
+
+/* ── Top progress strip ────────────────────────────────────── */
+.audit_progress_bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(240, 237, 232, 0.05);
+    z-index: 20;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.audit_progress_fill {
+    width: 100%;
+    height: 100%;
+    background: var(--color--signal);
+    transform-origin: left center;
+    transform: scaleX(0);
+}
+
+/* ── Layout shell (handles horizontal padding via padding-global) ── */
+.audit_layout_shell {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+}
+
+.audit_inner {
+    display: grid;
+    grid-template-columns: 256px 1fr;
+    align-items: stretch;
+    height: 100%;
+    gap: 0;
+}
+
+/* ── Left nav rail ─────────────────────────────────────────── */
+.audit_rail {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space--48) var(--space--40) var(--space--48) 0;
+    border-right: 1px solid rgba(240, 237, 232, 0.07);
+    position: relative;
+}
+
+.audit_rail_eyebrow {
+    margin-bottom: var(--space--28);
+}
+
+.audit_framework_label {
+    font-family: var(--font--family-mono, monospace);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color--signal);
+}
+
+/* Nav list with gliding indicator */
+.audit_nav_list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* The 2px left-edge indicator that glides between nav items */
+.audit_nav_indicator {
+    position: absolute;
+    left: -1px;
+    top: 0;
+    width: 2px;
+    height: 52px;
+    background: var(--color--signal);
+    border-radius: 0 2px 2px 0;
+    z-index: 2;
+    box-shadow: 0 0 10px rgba(200, 255, 0, 0.4);
+}
+
+.audit_nav_item {
+    display: flex;
+    align-items: center;
+    gap: var(--space--12);
+    height: 52px;
+    padding-left: 2px;
+    cursor: default;
+}
+
+.audit_nav_dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(240, 237, 232, 0.14);
+    flex-shrink: 0;
+    transition: background-color 0.25s ease;
+}
+
+.audit_nav_text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    overflow: hidden;
+}
+
+.audit_nav_num {
+    font-family: var(--font--family-mono, monospace);
+    font-size: 0.625rem;
+    color: rgba(240, 237, 232, 0.35);
+    letter-spacing: 0.12em;
+    line-height: 1;
+}
+
+.audit_nav_label {
+    font-size: 0.8125rem;
+    color: rgba(240, 237, 232, 0.4);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ── Right content area ─────────────────────────────────────── */
+.audit_content {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+/* Decorative large background numbers — all stacked, one visible at a time */
+.audit_bg_nums {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.audit_bg_num {
+    position: absolute;
+    bottom: -0.08em;
+    right: -0.04em;
+    font-family: var(--font--family-main);
+    font-size: clamp(9rem, 20vw, 17rem);
+    font-weight: 900;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(240, 237, 232, 0.055);
+    opacity: 0;
+    user-select: none;
+    letter-spacing: -0.04em;
+}
+
+/* Stacked panels container */
+.audit_panels {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Each panel is absolutely stacked; GSAP reveals one at a time */
+.audit_panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space--48) var(--space--48) var(--space--48) var(--space--56);
+    max-width: 700px;
+}
+
+.audit_panel_eyebrow {
+    display: block;
+    font-family: var(--font--family-mono, monospace);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--color--signal);
+    text-transform: uppercase;
+    margin-bottom: var(--space--20);
+}
+
+.audit_panel_title {
+    font-family: var(--font--family-main);
+    font-size: clamp(1.875rem, 3.4vw, 2.875rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+    color: var(--color--bone);
+    margin: 0 0 var(--space--24) 0;
+}
+
+.audit_panel_desc {
+    font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+    line-height: 1.72;
+    color: var(--color--ash);
+    margin: 0 0 var(--space--32) 0;
+    max-width: 500px;
+}
+
+/* Deliverable callout — signal-tinted box */
+.audit_panel_deliverable {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--space--4);
+    background: rgba(200, 255, 0, 0.05);
+    border: 1px solid rgba(200, 255, 0, 0.18);
+    border-radius: 3px;
+    padding: var(--space--12) var(--space--16);
+    margin-bottom: var(--space--28);
+    align-self: flex-start;
+}
+
+.audit_panel_del_label {
+    font-family: var(--font--family-mono, monospace);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--color--signal);
+    text-transform: uppercase;
+}
+
+.audit_panel_del_value {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color--bone);
+    letter-spacing: -0.012em;
+    line-height: 1.3;
+}
+
+/* Tags row */
+.audit_panel_tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space--8);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.audit_panel_tag {
+    font-size: 0.6875rem;
+    color: rgba(240, 237, 232, 0.45);
+    background: rgba(240, 237, 232, 0.035);
+    border: 1px solid rgba(240, 237, 232, 0.08);
+    padding: 4px 11px;
+    border-radius: 2px;
+    letter-spacing: 0.03em;
+}
+
+/* ── CTA banner (outside pin) ─────────────────────────────── */
+.audit_cta_outer {
+    padding-top: var(--space--48);
+    padding-bottom: var(--space--48);
+}
+
+.audit_bottom_banner {
+    background: radial-gradient(ellipse at 50% 0%, rgba(200, 255, 0, 0.07) 0%, rgba(17, 17, 22, 0.95) 70%);
+    border: 1px solid rgba(200, 255, 0, 0.22);
+    border-radius: var(--radius--medium, 4px);
+    padding: var(--space--32) var(--space--40);
+}
+
+.audit_banner_content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space--32);
+}
+
+.audit_banner_left {
+    max-width: 42rem;
+}
+
+.audit_banner_title {
+    font-family: var(--font--family-main);
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color--bone);
+    margin: 0 0 var(--space--8) 0;
+    letter-spacing: -0.02em;
+}
+
+.audit_banner_subtitle {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--color--ash);
+    margin: 0;
+}
+
+.audit_banner_right {
+    flex-shrink: 0;
+}
+
+/* ── Tablet ────────────────────────────────────────────────── */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .audit_inner {
+        grid-template-columns: 200px 1fr;
+    }
+
+    .audit_rail {
+        padding-right: var(--space--24);
+    }
+
+    .audit_panel {
+        padding: var(--space--32) var(--space--32) var(--space--32) var(--space--40);
+    }
+
+    .audit_panel_title {
+        font-size: clamp(1.5rem, 3vw, 2.25rem);
+    }
+}
+
+/* ── Mobile — stack panels, no pinning ──────────────────────── */
+@media (max-width: 767px) {
+    .audit_pin {
+        height: auto;
+        overflow: visible;
+    }
+
+    .audit_progress_bar {
+        display: none;
+    }
+
+    .audit_layout_shell {
+        display: block;
+    }
+
+    .audit_inner {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .audit_rail {
+        display: none;
+    }
+
+    .audit_content {
+        display: block;
+        overflow: visible;
+    }
+
+    .audit_bg_nums {
+        display: none;
+    }
+
+    .audit_panels {
+        position: static;
+        height: auto;
+    }
+
+    .audit_panel {
+        position: static;
+        padding: var(--space--32) 0;
+        max-width: 100%;
+        border-bottom: 1px solid rgba(240, 237, 232, 0.07);
+        /* Override any GSAP inline styles on mobile */
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .audit_panel:last-child {
+        border-bottom: none;
+    }
+
+    .audit_cta_outer {
+        padding-top: var(--space--32);
+        padding-bottom: var(--space--32);
+    }
+
+    .audit_bottom_banner {
+        padding: var(--space--24) var(--space--20);
+    }
+
+    .audit_banner_content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space--20);
+    }
+
+    .audit_banner_right {
+        width: 100%;
+    }
+
+    .audit_banner_right .button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+
+
+
 
 
 
