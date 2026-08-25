@@ -7150,9 +7150,9 @@ body.has-404-page .nav_overlay {
 /* ── Layout container inside the stage ───────────────────── */
 .ac_layout {
     flex: 1;
+    min-height: 0;          /* required: lets flex item resolve % heights in children */
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    align-items: stretch;   /* stretch children to fill the flex height */
     overflow: hidden;
 }
 
@@ -7160,8 +7160,8 @@ body.has-404-page .nav_overlay {
     display: grid;
     grid-template-columns: 240px 1fr;
     gap: var(--space--64);
-    height: 100%;
-    align-items: center;
+    align-items: stretch;   /* grid cells stretch to row height */
+    width: 100%;            /* fill the container */
 }
 
 /* Left column */
@@ -7169,9 +7169,8 @@ body.has-404-page .nav_overlay {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 100%;
-    padding-top: var(--space--48);
-    padding-bottom: var(--space--48);
+    padding-top: var(--space--64);
+    padding-bottom: var(--space--64);
     border-right: 1px solid var(--color--border);
     padding-right: var(--space--48);
 }
@@ -7234,8 +7233,8 @@ body.has-404-page .nav_overlay {
 /* Right column */
 .ac_right {
     position: relative;
-    height: 100%;
     overflow: hidden;
+    /* height comes from grid row stretch — no explicit height needed */
 }
 
 /* Ghost large numbers */
@@ -7261,9 +7260,10 @@ body.has-404-page .nav_overlay {
 
 /* Stacked panels */
 .ac_panels {
-    position: relative;
-    height: 100%;
+    position: absolute;
+    inset: 0;          /* fills .ac_right which now has a natural height from grid */
 }
+
 
 .ac_panel {
     position: absolute;
