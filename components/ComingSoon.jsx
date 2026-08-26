@@ -5,7 +5,14 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 // Target launch date: September 1st, 2026 00:00:00 UTC
 const TARGET_DATE = new Date('2026-09-01T00:00:00Z').getTime();
 
+// Google Sheets Webhook URL (SheetMonkey endpoint)
+const GOOGLE_SHEET_WEBHOOK_URL =
+    process.env.NEXT_PUBLIC_GOOGLE_SHEET_WEBHOOK_URL ||
+    'https://api.sheetmonkey.io/form/bCF9weQkeYRTLDfkDETU9V';
+
+
 export default function ComingSoon() {
+
     const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
     const [email, setEmail] = useState('');
     const [subStatus, setSubStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
@@ -239,27 +246,53 @@ export default function ComingSoon() {
     }, []);
 
     // Form Submission Handler
-    const handleSubscribe = (e) => {
+    const handleSubscribe = async (e) => {
         e.preventDefault();
-        if (!email || !email.includes('@') || !email.includes('.')) {
+        const trimmedEmail = email.trim().toLowerCase();
+        if (!trimmedEmail || !trimmedEmail.includes('@') || !trimmedEmail.includes('.')) {
             setSubStatus('error');
             setSubMessage('Please enter a valid business email address.');
             return;
         }
 
         setSubStatus('submitting');
+        const randomVip = '#' + Math.floor(1000 + Math.random() * 8999);
 
-        setTimeout(() => {
-            const randomVip = '#' + Math.floor(1000 + Math.random() * 8999);
-            localStorage.setItem('qwerty_waitlist_email', email);
-            localStorage.setItem('qwerty_vip_number', randomVip);
+        try {
+            if (GOOGLE_SHEET_WEBHOOK_URL) {
+                await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        'Email': trimmedEmail,
+                        'VIP Number': randomVip,
+                        'Date': new Date().toLocaleString('en-GB', {
+                            dateStyle: 'medium',
+                            timeStyle: 'short',
+                            timeZone: 'Europe/London'
+                        }),
+                        'Source': 'Coming Soon Launch List'
+                    })
+                });
+            }
+        } catch (err) {
+            console.error('Waitlist submission error:', err);
+        }
 
-            setVipNumber(randomVip);
-            setSubStatus('success');
-            setSubMessage(`Access granted! You are VIP Access ${randomVip}.`);
-            triggerConfetti();
-        }, 600);
+
+        // Save locally and show confirmation
+        localStorage.setItem('qwerty_waitlist_email', trimmedEmail);
+        localStorage.setItem('qwerty_vip_number', randomVip);
+
+        setVipNumber(randomVip);
+        setSubStatus('success');
+        setSubMessage(`Access granted! You are VIP Access ${randomVip}.`);
+        triggerConfetti();
     };
+
 
     return (
         <div className="coming-soon_wrapper coming-soon_wrapper--minimal">
