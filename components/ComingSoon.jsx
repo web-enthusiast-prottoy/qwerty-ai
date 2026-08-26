@@ -259,6 +259,14 @@ export default function ComingSoon() {
         const randomVip = '#' + Math.floor(1000 + Math.random() * 8999);
 
         try {
+            const userTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+            const formattedDate = new Intl.DateTimeFormat('en-GB', {
+                dateStyle: 'medium',
+                timeStyle: 'medium',
+                timeZone: userTimeZone,
+                timeZoneName: 'short'
+            }).format(new Date());
+
             if (GOOGLE_SHEET_WEBHOOK_URL) {
                 await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
                     method: 'POST',
@@ -269,11 +277,8 @@ export default function ComingSoon() {
                     body: JSON.stringify({
                         'Email': trimmedEmail,
                         'VIP Number': randomVip,
-                        'Date': new Date().toLocaleString('en-GB', {
-                            dateStyle: 'medium',
-                            timeStyle: 'short',
-                            timeZone: 'Europe/London'
-                        }),
+                        'Date': `${formattedDate} (${userTimeZone})`,
+                        'Timezone': userTimeZone,
                         'Source': 'Coming Soon Launch List'
                     })
                 });
@@ -281,6 +286,7 @@ export default function ComingSoon() {
         } catch (err) {
             console.error('Waitlist submission error:', err);
         }
+
 
 
         // Save locally and show confirmation
