@@ -6,7 +6,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SplitText from '@/components/SplitText';
 import ParticleField from '@/components/ParticleField';
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+}
 
 export default function PageHero({
     badge = null,
@@ -14,14 +16,15 @@ export default function PageHero({
     titleLine2 = "DEPLOYED IN WEEKS.",
     titleLine3 = "",
     description = "We help ambitious businesses build, integrate, and scale practical AI systems — reducing operational drag, eliminating manual work, and reclaiming capacity.",
-    primaryCta = { label: "BOOK AN AI READINESS AUDIT", href: "#contact" },
+    primaryCta = { label: "BOOK AN AI READINESS AUDIT", href: "/ai-readiness-audit" },
     secondaryCta = { label: "EXPLORE CAPABILITIES", href: "#capabilities" },
     borderless = false,
     metrics = [
         { value: "14-28 Days", label: "Average Time to Production" },
         { value: "100%", label: "Human Oversight & Governance" },
         { value: "4.8x", label: "Avg Reclaimed Operational ROI" }
-    ]
+    ],
+    children = null
 }) {
     const sectionRef = useRef(null);
 
@@ -77,6 +80,17 @@ export default function PageHero({
                     '.page-hero_metric-item',
                     { y: 24, opacity: 0 },
                     { y: 0, opacity: 1, duration: 0.6, stagger: 0.1 },
+                    '-=0.2'
+                );
+            }
+
+            // Custom children / decision cards entrance
+            const customCards = sectionRef.current?.querySelectorAll('.approach-decision-card, .page-hero_custom-content');
+            if (customCards?.length) {
+                heroTl.fromTo(
+                    customCards,
+                    { y: 24, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'power3.out' },
                     '-=0.2'
                 );
             }
@@ -177,6 +191,13 @@ export default function PageHero({
                                         <span className="page-hero_metric-label">{item.label}</span>
                                     </div>
                                 ))}
+                            </div>
+                        )}
+
+                        {/* Custom Bottom Slot */}
+                        {children && (
+                            <div className="page-hero_custom-content">
+                                {children}
                             </div>
                         )}
 

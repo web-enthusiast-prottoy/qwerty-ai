@@ -75,7 +75,7 @@ export default function Hero() {
                                 </SplitText>
                             </p>
                             <div className="hero_actions" data-gsap-reveal>
-                                <a href="#audit" className="button">
+                                <a href="/ai-readiness-audit" className="button">
                                     <span className="button_text">BOOK AN AI READINESS AUDIT</span>
                                     <svg
                                         className="button_icon is-medium"

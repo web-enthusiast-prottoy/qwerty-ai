@@ -6,8 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "site:full": "node scripts/toggle-site-mode.js full",
+    "site:coming-soon": "node scripts/toggle-site-mode.js coming-soon"
   },
+
   "dependencies": {
     "@tsparticles/react": "^4.3.2",
     "@tsparticles/slim": "^4.3.2",

@@ -16,12 +16,12 @@ const CAPABILITIES_LINKS = [
 ];
 
 const RESOURCE_LINKS = [
-    { label: 'ROI Calculator', href: '/#contact' },
+    { label: 'ROI Calculator', href: '/services' },
     { label: 'Who We Help', href: '/who-we-help' },
     { label: 'About QwertyAI', href: '/about' },
     { label: 'Case Studies', href: '/#insights' },
     { label: 'Insights & Benchmarks', href: '/#insights' },
-    { label: 'Contact Team', href: '/#contact' }
+    { label: 'Book AI Audit', href: '/ai-readiness-audit' }
 ];
 
 const SOCIAL_ICONS = [

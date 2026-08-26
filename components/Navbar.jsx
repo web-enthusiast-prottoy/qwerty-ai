@@ -274,7 +274,7 @@ export default function Navbar() {
 
                     <div className="nav_right">
                         <div className="nav_cta-wrapper">
-                            <Link href="/#contact" className="button is-small">
+                            <Link href="/ai-readiness-audit" className="button is-small">
                                 <span className="button_text">Get audit</span>
                                 <ArrowIcon />
                             </Link>
@@ -304,7 +304,7 @@ export default function Navbar() {
                         </Link>
                     ))}
                 </nav>
-                <Link href="/#contact" className="button nav_overlay-cta">
+                <Link href="/ai-readiness-audit" className="button nav_overlay-cta">
                     <span className="button_text">Get audit</span>
                     <ArrowIcon className="is-medium" />
                 </Link>

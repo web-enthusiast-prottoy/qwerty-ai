@@ -162,7 +162,7 @@ export default function FAQAccordion() {
                         {/* Minimal Escalation Footer Link */}
                         <div className="faq_minimal_footer">
                             <span className="faq_footer_text">Have a custom requirement?</span>
-                            <a href="#contact" className="faq_footer_link">
+                            <a href="/ai-readiness-audit" className="faq_footer_link">
                                 <span>Book an AI Readiness Audit</span>
                                 <svg
                                     width="12"

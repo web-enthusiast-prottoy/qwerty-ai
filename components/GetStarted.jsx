@@ -144,7 +144,7 @@ export default function GetStarted() {
                                         </div>
                                     </div>
 
-                                    <a href="#audit" className="button is-smaller">
+                                    <a href="/ai-readiness-audit" className="button is-smaller">
                                         <span className="button_text">Book an AI Readiness Audit</span>
                                         <svg className="button_icon" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                             <path d="M2.5 6H9.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>

@@ -175,7 +175,7 @@ export default function AboutDetails() {
                         {/* Reusable Standard Site .button */}
                         {phase.showButton && (
                             <div className="about_phase_cta_wrapper">
-                                <a href="/#contact" className="button">
+                                <a href="/ai-readiness-audit" className="button">
                                     <span className="button_text">Book an AI Readiness Audit</span>
                                     <svg className="button_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />

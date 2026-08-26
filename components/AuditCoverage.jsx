@@ -201,8 +201,10 @@ export default function AuditCoverage() {
                                             data-panel={i}
                                             aria-hidden={i !== 0}
                                         >
-                                            {/* Huge Hairline Outline Step Number */}
-                                            <span className="ac_huge_num">{p.num}</span>
+                                            {/* Step Number */}
+                                            <div className="ac_step_index">
+                                                <span className="ac_step_num">{p.num}</span>
+                                            </div>
 
                                             {/* Title */}
                                             <h3 className="ac_panel_title">{p.title}</h3>

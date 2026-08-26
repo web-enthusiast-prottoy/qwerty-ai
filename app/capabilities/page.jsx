@@ -1,4 +1,5 @@
-import WhoWeHelpPage, { metadata } from '@/app/who-we-help/page';
+import { redirect } from 'next/navigation';
 
-export { metadata };
-export default WhoWeHelpPage;
+export default function CapabilitiesPage() {
+    redirect('/');
+}
