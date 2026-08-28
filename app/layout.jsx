@@ -10,7 +10,7 @@ const outfit = Outfit({
 
 export const metadata = {
     metadataBase: new URL('https://qwertyai.com'),
-    title: 'qwertyAI — AI Implementation Agency | Launching September 1, 2026',
+    title: 'qwertyAI — AI Implementation Agency | Launching October 1, 2026',
     description:
         'qwertyAI helps businesses use AI to save time, reduce costs, increase capacity and make more money. Strategy, agents, automation and training.',
     keywords: [
@@ -25,7 +25,7 @@ export const metadata = {
     openGraph: {
         title: 'qwertyAI — AI Implementation Agency',
         description:
-            'AI should make your business more money. Practical AI audits, custom automation systems, and continuous optimization. Launching 1 September 2026.',
+            'AI should make your business more money. Practical AI audits, custom automation systems, and continuous optimization. Launching 1 October 2026.',
         url: 'https://qwertyai.com',
         type: 'website',
         locale: 'en_GB',
@@ -35,7 +35,7 @@ export const metadata = {
         card: 'summary_large_image',
         title: 'qwertyAI — AI Implementation Agency',
         description:
-            'AI should make your business more money. Practical AI audits, custom automation systems, and continuous optimization. Launching 1 September 2026.'
+            'AI should make your business more money. Practical AI audits, custom automation systems, and continuous optimization. Launching 1 October 2026.'
     },
     robots: {
         index: true,

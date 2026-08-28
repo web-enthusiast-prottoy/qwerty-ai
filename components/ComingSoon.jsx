@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 
-// Target launch date: September 1st, 2026 00:00:00 UTC
-const TARGET_DATE = new Date('2026-09-01T00:00:00Z').getTime();
+// Target launch date: October 1st, 2026 00:00:00 UTC
+const TARGET_DATE = new Date('2026-10-01T00:00:00Z').getTime();
 
 // Google Sheets Webhook URL (SheetMonkey endpoint)
 const GOOGLE_SHEET_WEBHOOK_URL =
@@ -44,7 +44,7 @@ export default function ComingSoon() {
         }
     }, []);
 
-    // Countdown Timer logic for September 1, 2026
+    // Countdown Timer logic for October 1, 2026
     useEffect(() => {
         const calculateTime = () => {
             const now = new Date().getTime();
@@ -345,10 +345,10 @@ export default function ComingSoon() {
                 <p className="coming-soon_minimal-subtext">
                     qwertyAI helps businesses use AI to save time, reduce costs, increase capacity and make more money.<br />
                     We find the opportunity, build the system and keep improving it.<br />
-                    Launching 1 September 2026
+                    Launching 1 October 2026
                 </p>
 
-                {/* September 1, 2026 Live Countdown */}
+                {/* October 1, 2026 Live Countdown */}
                 <div className="coming-soon_countdown">
                     <div className="coming-soon_countdown-card">
                         <span className="coming-soon_countdown-num">{String(timeLeft.days).padStart(2, '0')}</span>
