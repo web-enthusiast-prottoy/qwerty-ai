@@ -1,5 +1,4 @@
-import { redirect } from 'next/navigation';
+import FullAboutPage, { metadata } from '@/components/views/AboutPage';
 
-export default function AboutPage() {
-    redirect('/');
-}
+export { metadata };
+export default FullAboutPage;

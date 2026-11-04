@@ -1,5 +1,4 @@
-import { redirect } from 'next/navigation';
+import FullWhoWeHelpPage, { metadata } from '@/components/views/WhoWeHelpPage';
 
-export default function CapabilitiesPage() {
-    redirect('/');
-}
+export { metadata };
+export default FullWhoWeHelpPage;

@@ -1,5 +1,4 @@
-import { redirect } from 'next/navigation';
+import FullServicesPage, { metadata } from '@/components/views/ServicesPage';
 
-export default function ServicesPage() {
-    redirect('/');
-}
+export { metadata };
+export default FullServicesPage;

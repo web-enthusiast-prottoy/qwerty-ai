@@ -27,14 +27,6 @@ export default function ComingSoon() {
         capabilitiesRef.current?.scrollIntoView({ behavior: 'smooth' });
     };
 
-    // Hide main navbar on body when Coming Soon is mounted
-    useEffect(() => {
-        document.body.classList.add('has-coming-soon');
-        return () => {
-            document.body.classList.remove('has-coming-soon');
-        };
-    }, []);
-
     // Load saved waitlist status
     useEffect(() => {
         const savedWaitlist = localStorage.getItem('qwerty_waitlist_email');
@@ -313,15 +305,8 @@ export default function ComingSoon() {
 
             {/* Main Centered Minimal Container */}
             <div className="coming-soon_minimal-container">
-                {/* Top Navigation Bar with Logo & Right-Aligned Scroll Button */}
-                <div className="coming-soon_top-bar">
-                    <div className="coming-soon_minimal-brand" style={{ marginBottom: 0 }}>
-                        <span className="coming-soon_brand-mark">Q</span>
-                        <span className="coming-soon_brand-name">
-                            qwerty<span className="text-signal">AI</span>
-                        </span>
-                    </div>
-
+                {/* Top Action Bar with Right-Aligned Scroll Button */}
+                <div className="coming-soon_top-bar" style={{ justifyContent: 'flex-end' }}>
                     <button 
                         onClick={scrollToCapabilities}
                         className="coming-soon_scroll-btn"

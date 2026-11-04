@@ -1,4 +1,5 @@
 import { Outfit } from 'next/font/google';
+import Navbar from '@/components/Navbar';
 import './globals.css';
 
 const outfit = Outfit({
@@ -66,6 +67,7 @@ export default function RootLayout({ children }) {
             </head>
             <body suppressHydrationWarning>
                 <div className="page-wrapper">
+                    <Navbar />
                     {children}
                 </div>
             </body>

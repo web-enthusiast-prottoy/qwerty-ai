@@ -1,5 +1,4 @@
-import { redirect } from 'next/navigation';
+import FullAIReadinessAuditPage, { metadata } from '@/components/views/AIReadinessAuditPage';
 
-export default function ContactPage() {
-    redirect('/');
-}
+export { metadata };
+export default FullAIReadinessAuditPage;

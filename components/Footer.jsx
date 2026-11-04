@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -135,7 +136,7 @@ export default function Footer() {
                         <div className="footer_grid">
                             {/* Column 1: Brand */}
                             <div className="footer_col footer_col_brand">
-                                <a href="#" className="nav_brand footer_brand_logo" aria-label="qwertyAI home">
+                                <Link href="/" className="nav_brand footer_brand_logo" aria-label="qwertyAI home">
                                     <span className="nav_logo-mark">
                                         <span className="nav_logo-q">Q</span>
                                         <span className="nav_logo-ai">AI</span>
@@ -144,7 +145,7 @@ export default function Footer() {
                                         <span className="nav_wordmark-text">qwerty</span>
                                         <span className="nav_wordmark-accent">AI</span>
                                     </span>
-                                </a>
+                                </Link>
 
                                 <p className="footer_brand_desc">
                                     Engineering high-impact autonomous AI systems, custom agent workforces, and enterprise LLM infrastructure for ambitious businesses.

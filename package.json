@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "site:launching": "node scripts/toggle-site-mode.js launching",
     "site:full": "node scripts/toggle-site-mode.js full",
     "site:coming-soon": "node scripts/toggle-site-mode.js coming-soon"
   },

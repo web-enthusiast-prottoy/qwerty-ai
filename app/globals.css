@@ -5415,12 +5415,6 @@ a {
    QWERTY AI — ANIMATIVE COMING SOON SYSTEM STYLES
    ========================================================================== */
 
-/* Hide main site navbar when coming soon page is active */
-body.has-coming-soon .nav_component,
-body.has-coming-soon .nav_overlay {
-    display: none !important;
-}
-
 .coming-soon_wrapper {
     position: relative;
     min-height: 100vh;
@@ -5436,7 +5430,7 @@ body.has-coming-soon .nav_overlay {
 }
 
 .coming-soon_wrapper--minimal {
-    padding: 2rem 1.5rem 4rem 1.5rem;
+    padding: calc(var(--nav--padding-y, 1.25rem) * 2 + 3.5rem) 1.5rem 4rem 1.5rem;
 }
 
 .coming-soon_minimal-container {
@@ -5694,9 +5688,7 @@ body.has-coming-soon .nav_overlay {
     50% { opacity: 0.4; }
 }
 
-/* Hide Navbar on Coming Soon & 404 Pages */
-body.has-coming-soon .nav_component,
-body.has-coming-soon .nav_overlay,
+/* Hide Navbar on 404 Pages */
 body.has-404-page .nav_component,
 body.has-404-page .nav_overlay {
     display: none !important;

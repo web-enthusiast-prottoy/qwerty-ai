@@ -1,5 +1,4 @@
-import { redirect } from 'next/navigation';
+import FullOurApproachPage, { metadata } from '@/components/views/OurApproachPage';
 
-export default function OurApproach() {
-    redirect('/');
-}
+export { metadata };
+export default FullOurApproachPage;
