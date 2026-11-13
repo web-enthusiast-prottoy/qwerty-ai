@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import Logo from '@/components/Logo';
 
 // Target launch date: December 1st, 2026 00:00:00 UTC
 const TARGET_DATE = new Date('2026-12-01T00:00:00Z').getTime();
@@ -26,6 +27,14 @@ export default function ComingSoon() {
     const scrollToCapabilities = () => {
         capabilitiesRef.current?.scrollIntoView({ behavior: 'smooth' });
     };
+
+    // Hide main site navbar when Coming Soon countdown is active
+    useEffect(() => {
+        document.body.classList.add('has-coming-soon');
+        return () => {
+            document.body.classList.remove('has-coming-soon');
+        };
+    }, []);
 
     // Load saved waitlist status
     useEffect(() => {
@@ -102,7 +111,7 @@ export default function ComingSoon() {
                 this.vx = (Math.random() - 0.5) * 0.35;
                 this.vy = (Math.random() - 0.5) * 0.35;
                 this.radius = Math.random() * 1.5 + 0.8;
-                this.baseColor = Math.random() > 0.3 ? '200, 255, 0' : '240, 237, 232';
+                this.baseColor = Math.random() > 0.3 ? '55, 226, 132' : '240, 237, 232';
                 this.alpha = Math.random() * 0.25 + 0.05; // Ultra subtle alpha
             }
 
@@ -157,7 +166,7 @@ export default function ComingSoon() {
                         ctx.beginPath();
                         ctx.moveTo(particles[i].x, particles[i].y);
                         ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.strokeStyle = `rgba(200, 255, 0, ${alpha})`;
+                        ctx.strokeStyle = `rgba(55, 226, 132, ${alpha})`;
                         ctx.lineWidth = 0.6;
                         ctx.stroke();
                     }
@@ -186,7 +195,7 @@ export default function ComingSoon() {
         canvas.height = window.innerHeight;
 
         const confetti = [];
-        const colors = ['#c8ff00', '#ffffff', '#7a7a8a'];
+        const colors = ['#37e284', '#ffffff', '#7a7a8a'];
 
         for (let i = 0; i < 70; i++) {
             confetti.push({
@@ -305,8 +314,11 @@ export default function ComingSoon() {
 
             {/* Main Centered Minimal Container */}
             <div className="coming-soon_minimal-container">
-                {/* Top Action Bar with Right-Aligned Scroll Button */}
-                <div className="coming-soon_top-bar" style={{ justifyContent: 'flex-end' }}>
+                {/* Top Action Bar with Logo & Right-Aligned Scroll Button */}
+                <div className="coming-soon_top-bar">
+                    <div className="coming-soon_minimal-brand" style={{ marginBottom: 0 }}>
+                        <Logo variant="full" height={32} />
+                    </div>
                     <button 
                         onClick={scrollToCapabilities}
                         className="coming-soon_scroll-btn"
@@ -445,15 +457,15 @@ export default function ComingSoon() {
                                     <line x1="20" y1="35" x2="180" y2="35" stroke="rgba(240, 237, 232, 0.08)" strokeWidth="1" strokeDasharray="3 3" />
                                     <line x1="100" y1="10" x2="100" y2="60" stroke="rgba(240, 237, 232, 0.08)" strokeWidth="1" strokeDasharray="3 3" />
                                     <circle cx="100" cy="35" r="22" stroke="rgba(240, 237, 232, 0.1)" strokeWidth="1" />
-                                    <circle cx="100" cy="35" r="10" stroke="rgba(200, 255, 0, 0.2)" strokeWidth="1" />
+                                    <circle cx="100" cy="35" r="10" stroke="rgba(55, 226, 132, 0.2)" strokeWidth="1" />
                                     <circle cx="55" cy="25" r="3.5" fill="#7a7a8a" />
                                     <circle cx="145" cy="45" r="3.5" fill="#7a7a8a" />
-                                    <circle cx="100" cy="35" r="4" fill="#c8ff00" />
-                                    <circle cx="100" cy="35" r="12" stroke="#c8ff00" strokeWidth="1" opacity="0.6">
+                                    <circle cx="100" cy="35" r="4" fill="#37e284" />
+                                    <circle cx="100" cy="35" r="12" stroke="#37e284" strokeWidth="1" opacity="0.6">
                                         <animate attributeName="r" values="4;24;4" dur="3s" repeatCount="indefinite" />
                                         <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" repeatCount="indefinite" />
                                     </circle>
-                                    <line x1="20" y1="10" x2="20" y2="60" stroke="#c8ff00" strokeWidth="1.5" opacity="0.7">
+                                    <line x1="20" y1="10" x2="20" y2="60" stroke="#37e284" strokeWidth="1.5" opacity="0.7">
                                         <animate attributeName="x1" values="20;180;20" dur="4s" repeatCount="indefinite" />
                                         <animate attributeName="x2" values="20;180;20" dur="4s" repeatCount="indefinite" />
                                     </line>
@@ -478,16 +490,16 @@ export default function ComingSoon() {
                             <div className="coming-soon_capability-icon-box">
                                 <svg width="200" height="70" viewBox="0 0 200 70" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M30 35H80M120 35H170" stroke="rgba(240, 237, 232, 0.15)" strokeWidth="1.5" />
-                                    <path d="M30 35Q55 15 80 35T130 35" stroke="rgba(200, 255, 0, 0.25)" strokeWidth="1" strokeDasharray="3 3" fill="none" />
+                                    <path d="M30 35Q55 15 80 35T130 35" stroke="rgba(55, 226, 132, 0.25)" strokeWidth="1" strokeDasharray="3 3" fill="none" />
                                     <rect x="15" y="23" width="24" height="24" rx="4" fill="#111116" stroke="rgba(240, 237, 232, 0.2)" strokeWidth="1.5" />
                                     <circle cx="27" cy="35" r="3" fill="#7a7a8a" />
-                                    <rect x="80" y="19" width="40" height="32" rx="6" fill="#08080a" stroke="#c8ff00" strokeWidth="1.5" />
-                                    <circle cx="100" cy="35" r="5" fill="#c8ff00" opacity="0.8">
+                                    <rect x="80" y="19" width="40" height="32" rx="6" fill="#08080a" stroke="#37e284" strokeWidth="1.5" />
+                                    <circle cx="100" cy="35" r="5" fill="#37e284" opacity="0.8">
                                         <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
                                     </circle>
                                     <rect x="161" y="23" width="24" height="24" rx="4" fill="#111116" stroke="rgba(240, 237, 232, 0.2)" strokeWidth="1.5" />
-                                    <path d="M169 31L177 39M177 31L169 39" stroke="#c8ff00" strokeWidth="1.5" strokeLinecap="round" />
-                                    <circle cx="0" cy="0" r="3" fill="#c8ff00">
+                                    <path d="M169 31L177 39M177 31L169 39" stroke="#37e284" strokeWidth="1.5" strokeLinecap="round" />
+                                    <circle cx="0" cy="0" r="3" fill="#37e284">
                                         <animateMotion dur="2s" repeatCount="indefinite" path="M30 35H80" keyTimes="0; 1" keySplines="0.25 0.1 0.25 1" calcMode="spline" />
                                         <animate attributeName="opacity" values="0; 1; 1; 0" keyTimes="0; 0.1; 0.9; 1" dur="2s" repeatCount="indefinite" />
                                     </circle>
@@ -524,12 +536,12 @@ export default function ComingSoon() {
                                         <animate attributeName="height" values="28;16;28" dur="2.8s" repeatCount="indefinite" />
                                         <animate attributeName="y" values="24;36;24" dur="2.8s" repeatCount="indefinite" />
                                     </rect>
-                                    <rect x="65" y="18" width="6" height="34" rx="1.5" fill="#c8ff00">
+                                    <rect x="65" y="18" width="6" height="34" rx="1.5" fill="#37e284">
                                         <animate attributeName="height" values="34;40;34" dur="2s" repeatCount="indefinite" />
                                         <animate attributeName="y" values="18;12;18" dur="2s" repeatCount="indefinite" />
                                     </rect>
-                                    <path d="M85 45Q115 15 145 35T185 20" stroke="#c8ff00" strokeWidth="2" strokeLinecap="round" fill="none" />
-                                    <circle cx="0" cy="0" r="3.5" fill="#c8ff00">
+                                    <path d="M85 45Q115 15 145 35T185 20" stroke="#37e284" strokeWidth="2" strokeLinecap="round" fill="none" />
+                                    <circle cx="0" cy="0" r="3.5" fill="#37e284">
                                         <animateMotion dur="2.6s" repeatCount="indefinite" path="M85 45Q115 15 145 35T185 20" keyTimes="0; 1" keySplines="0.25 0.1 0.25 1" calcMode="spline" />
                                         <animate attributeName="opacity" values="0; 1; 1; 0" keyTimes="0; 0.1; 0.9; 1" dur="2.6s" repeatCount="indefinite" />
                                     </circle>
@@ -549,12 +561,12 @@ export default function ComingSoon() {
 
                 {/* Location Telemetry Footer Bar */}
                 <div className="coming-soon_location-bar">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color--signal, #c8ff00)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="coming-soon_location-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color--signal, #37e284)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="coming-soon_location-icon">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                         <circle cx="12" cy="10" r="3"></circle>
                     </svg>
                     <span>Based in Maidstone, Kent</span>
-                    <span style={{ color: 'rgba(200, 255, 0, 0.4)' }}>•</span>
+                    <span style={{ color: 'rgba(55, 226, 132, 0.4)' }}>•</span>
                     <span style={{ color: 'rgba(240, 237, 232, 0.9)' }}>Working with businesses across the UK</span>
                 </div>
 

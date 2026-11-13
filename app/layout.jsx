@@ -11,7 +11,7 @@ const outfit = Outfit({
 
 export const metadata = {
     metadataBase: new URL('https://qwertyai.com'),
-    title: 'qwertyAI — AI Implementation Agency | Launching December 1, 2026',
+    title: 'qwertyAI — AI Implementation Agency | Autonomous Systems & Strategy',
     description:
         'qwertyAI helps businesses use AI to save time, reduce costs, increase capacity and make more money. Strategy, agents, automation and training.',
     keywords: [
@@ -23,20 +23,39 @@ export const metadata = {
         'AI training',
         'Maidstone AI'
     ],
+    icons: {
+        icon: [
+            { url: '/favicon.ico', sizes: 'any' },
+            { url: '/icon.svg', type: 'image/svg+xml' },
+            { url: '/icon.png', type: 'image/png', sizes: '32x32' }
+        ],
+        apple: [
+            { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }
+        ]
+    },
     openGraph: {
         title: 'qwertyAI — AI Implementation Agency',
         description:
-            'AI should make your business more money. Practical AI audits, custom automation systems, and continuous optimization. Launching 1 December 2026.',
+            'AI should make your business more money. Practical AI audits, custom automation systems, and continuous optimization.',
         url: 'https://qwertyai.com',
         type: 'website',
         locale: 'en_GB',
-        siteName: 'qwertyAI'
+        siteName: 'qwertyAI',
+        images: [
+            {
+                url: '/og-image.jpg',
+                width: 1200,
+                height: 630,
+                alt: 'qwertyAI — AI Implementation Agency'
+            }
+        ]
     },
     twitter: {
         card: 'summary_large_image',
         title: 'qwertyAI — AI Implementation Agency',
         description:
-            'AI should make your business more money. Practical AI audits, custom automation systems, and continuous optimization. Launching 1 December 2026.'
+            'AI should make your business more money. Practical AI audits, custom automation systems, and continuous optimization.',
+        images: ['/og-image.jpg']
     },
     robots: {
         index: true,

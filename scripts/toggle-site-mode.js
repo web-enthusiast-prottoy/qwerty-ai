@@ -63,6 +63,16 @@ const PAGES = {
         full: `import FullAIReadinessAuditPage, { metadata } from '@/components/views/AIReadinessAuditPage';\n\nexport { metadata };\nexport default FullAIReadinessAuditPage;\n`,
         launching: `import FullAIReadinessAuditPage, { metadata } from '@/components/views/AIReadinessAuditPage';\n\nexport { metadata };\nexport default FullAIReadinessAuditPage;\n`,
         'coming-soon': `import { redirect } from 'next/navigation';\n\nexport default function ContactPage() {\n    redirect('/');\n}\n`
+    },
+    'app/countdown/page.jsx': {
+        full: `'use client';\n\nimport React from 'react';\nimport ComingSoon from '@/components/ComingSoon';\n\nexport default function CountdownDraftPage() {\n    return <ComingSoon />;\n}\n`,
+        launching: `'use client';\n\nimport React from 'react';\nimport ComingSoon from '@/components/ComingSoon';\n\nexport default function CountdownDraftPage() {\n    return <ComingSoon />;\n}\n`,
+        'coming-soon': `'use client';\n\nimport React from 'react';\nimport ComingSoon from '@/components/ComingSoon';\n\nexport default function CountdownDraftPage() {\n    return <ComingSoon />;\n}\n`
+    },
+    'app/coming-soon/page.jsx': {
+        full: `'use client';\n\nimport React from 'react';\nimport ComingSoon from '@/components/ComingSoon';\n\nexport default function ComingSoonDraftPage() {\n    return <ComingSoon />;\n}\n`,
+        launching: `'use client';\n\nimport React from 'react';\nimport ComingSoon from '@/components/ComingSoon';\n\nexport default function ComingSoonDraftPage() {\n    return <ComingSoon />;\n}\n`,
+        'coming-soon': `'use client';\n\nimport React from 'react';\nimport ComingSoon from '@/components/ComingSoon';\n\nexport default function ComingSoonDraftPage() {\n    return <ComingSoon />;\n}\n`
     }
 };
 

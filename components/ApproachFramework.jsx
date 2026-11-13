@@ -71,7 +71,7 @@ const STAGES = [
 
                 {/* Central Discovery & Bottleneck Audit Hub */}
                 <rect x="175" y="65" width="90" height="76" rx="3" fill="rgba(17, 17, 22, 0.95)" stroke="var(--color--signal)" strokeWidth="1.2" />
-                <rect x="180" y="70" width="80" height="66" rx="2" fill="rgba(200, 255, 0, 0.03)" />
+                <rect x="180" y="70" width="80" height="66" rx="2" fill="rgba(55, 226, 132, 0.03)" />
                 
                 {/* Radar Scanning Line */}
                 <line x1="182" y1="103" x2="258" y2="103" stroke="var(--color--signal)" strokeWidth="1" opacity="0.8">
@@ -110,7 +110,7 @@ const STAGES = [
                 </g>
 
                 {/* Bottom Status Banner */}
-                <rect x="120" y="195" width="200" height="20" rx="2" fill="rgba(200, 255, 0, 0.05)" stroke="rgba(200, 255, 0, 0.2)" />
+                <rect x="120" y="195" width="200" height="20" rx="2" fill="rgba(55, 226, 132, 0.05)" stroke="rgba(55, 226, 132, 0.2)" />
                 <text x="220" y="208" fill="var(--color--signal)" fontSize="7" fontFamily="var(--font--family-mono)" textAnchor="middle" letterSpacing="0.06em">EVIDENCE-BASED DISCOVERY COMPLETE</text>
             </svg>
         )
@@ -133,7 +133,7 @@ const STAGES = [
                 <line x1="112" y1="25" x2="112" y2="180" stroke="rgba(240, 237, 232, 0.08)" strokeWidth="1" strokeDasharray="3 3" />
 
                 {/* Top-Right Quadrant: High Impact Sweet Spot */}
-                <rect x="112" y="25" width="88" height="77" fill="rgba(200, 255, 0, 0.06)" />
+                <rect x="112" y="25" width="88" height="77" fill="rgba(55, 226, 132, 0.06)" />
                 <text x="156" y="42" fill="var(--color--signal)" fontSize="7.5" fontFamily="var(--font--family-main)" textAnchor="middle" fontWeight="700" letterSpacing="0.08em">HIGH-ROI TARGET</text>
 
                 {/* Matrix Axes Labels */}
@@ -155,7 +155,7 @@ const STAGES = [
                     <circle cx="160" cy="60" r="14" stroke="var(--color--signal)" strokeWidth="1" strokeDasharray="3 3" opacity="0.6">
                         <animateTransform attributeName="transform" type="rotate" from="0 160 60" to="360 160 60" dur="8s" repeatCount="indefinite" />
                     </circle>
-                    <circle cx="160" cy="60" r="7" fill="rgba(200, 255, 0, 0.2)" stroke="var(--color--signal)" strokeWidth="1.2" />
+                    <circle cx="160" cy="60" r="7" fill="rgba(55, 226, 132, 0.2)" stroke="var(--color--signal)" strokeWidth="1.2" />
                     <circle cx="160" cy="60" r="3" fill="var(--color--signal)">
                         <animate attributeName="r" values="2.5; 4; 2.5" dur="1.8s" repeatCount="indefinite" />
                     </circle>
@@ -209,7 +209,7 @@ const STAGES = [
                 </rect>
 
                 {/* Bottom Decision Banner */}
-                <rect x="120" y="195" width="200" height="20" rx="2" fill="rgba(200, 255, 0, 0.05)" stroke="rgba(200, 255, 0, 0.2)" />
+                <rect x="120" y="195" width="200" height="20" rx="2" fill="rgba(55, 226, 132, 0.05)" stroke="rgba(55, 226, 132, 0.2)" />
                 <text x="220" y="208" fill="var(--color--signal)" fontSize="7" fontFamily="var(--font--family-mono)" textAnchor="middle" letterSpacing="0.06em">COMMERCIAL SHORTLIST CONFIRMED</text>
             </svg>
         )
@@ -268,7 +268,7 @@ const STAGES = [
                 <text x="375" y="115" fill="var(--color--bone)" fontSize="6.5" fontFamily="var(--font--family-mono)" textAnchor="middle">[ZERO DATA LEAK]</text>
 
                 {/* Bottom Status Banner */}
-                <rect x="120" y="195" width="200" height="20" rx="2" fill="rgba(200, 255, 0, 0.05)" stroke="rgba(200, 255, 0, 0.2)" />
+                <rect x="120" y="195" width="200" height="20" rx="2" fill="rgba(55, 226, 132, 0.05)" stroke="rgba(55, 226, 132, 0.2)" />
                 <text x="220" y="208" fill="var(--color--signal)" fontSize="7" fontFamily="var(--font--family-mono)" textAnchor="middle" letterSpacing="0.06em">ZERO RISK // AUDITABLE GOVERNANCE</text>
             </svg>
         )
@@ -308,7 +308,7 @@ const STAGES = [
 
                 {/* Center MVP Engine Box */}
                 <rect x="175" y="66" width="90" height="66" rx="3" fill="rgba(17, 17, 22, 0.95)" stroke="var(--color--signal)" strokeWidth="1.2" />
-                <rect x="180" y="71" width="80" height="56" rx="2" fill="rgba(200, 255, 0, 0.03)" />
+                <rect x="180" y="71" width="80" height="56" rx="2" fill="rgba(55, 226, 132, 0.03)" />
                 <text x="220" y="93" fill="var(--color--signal)" fontSize="9" fontFamily="var(--font--family-main)" textAnchor="middle" fontWeight="700" letterSpacing="0.06em">USEFUL MVP</text>
                 <text x="220" y="108" fill="var(--color--ash)" fontSize="7" fontFamily="var(--font--family-mono)" textAnchor="middle">[v1.0 OPERATIONAL]</text>
 
@@ -336,7 +336,7 @@ const STAGES = [
                 </circle>
 
                 {/* Bottom Status Banner */}
-                <rect x="120" y="195" width="200" height="20" rx="2" fill="rgba(200, 255, 0, 0.05)" stroke="rgba(200, 255, 0, 0.2)" />
+                <rect x="120" y="195" width="200" height="20" rx="2" fill="rgba(55, 226, 132, 0.05)" stroke="rgba(55, 226, 132, 0.2)" />
                 <text x="220" y="208" fill="var(--color--signal)" fontSize="7" fontFamily="var(--font--family-mono)" textAnchor="middle" letterSpacing="0.06em">TESTED IN WEEKS // CONTINUOUS FEEDBACK</text>
             </svg>
         )
@@ -377,7 +377,7 @@ const STAGES = [
                 <text x="237" y="85" fill="var(--color--ash)" fontSize="6" fontFamily="var(--font--family-mono)" textAnchor="middle">AUTO EXECUTION</text>
 
                 {/* Path B: High Stakes / Ambiguous -> Human Escalation */}
-                <rect x="190" y="104" width="95" height="48" rx="1" fill="rgba(200, 255, 0, 0.06)" stroke="var(--color--signal)" strokeWidth="1.2" />
+                <rect x="190" y="104" width="95" height="48" rx="1" fill="rgba(55, 226, 132, 0.06)" stroke="var(--color--signal)" strokeWidth="1.2" />
                 <text x="237" y="120" fill="var(--color--signal)" fontSize="7.5" fontFamily="var(--font--family-main)" textAnchor="middle" fontWeight="700">HUMAN TAKEOVER</text>
                 <text x="237" y="133" fill="var(--color--bone)" fontSize="6.5" fontFamily="var(--font--family-main)" textAnchor="middle">Nuance / High Stakes</text>
                 <text x="237" y="144" fill="var(--color--ash)" fontSize="6" fontFamily="var(--font--family-mono)" textAnchor="middle">FINAL ACCOUNTABILITY</text>
@@ -398,7 +398,7 @@ const STAGES = [
                 <text x="372" y="117" fill="var(--color--bone)" fontSize="8" fontFamily="var(--font--family-main)" textAnchor="middle">OUTCOME</text>
 
                 {/* Bottom Status Banner */}
-                <rect x="120" y="195" width="200" height="20" rx="2" fill="rgba(200, 255, 0, 0.05)" stroke="rgba(200, 255, 0, 0.2)" />
+                <rect x="120" y="195" width="200" height="20" rx="2" fill="rgba(55, 226, 132, 0.05)" stroke="rgba(55, 226, 132, 0.2)" />
                 <text x="220" y="208" fill="var(--color--signal)" fontSize="7" fontFamily="var(--font--family-mono)" textAnchor="middle" letterSpacing="0.06em">HUMAN ACCOUNTABILITY PRESERVED</text>
             </svg>
         )
@@ -456,7 +456,7 @@ const STAGES = [
                 <path d="M265 124H290V156H305" stroke="var(--color--border)" strokeWidth="1.2" fill="none" />
 
                 {/* Branch 1: EXPAND (Primary Evidence-Backed Result) */}
-                <rect x="305" y="34" width="115" height="30" rx="2" fill="rgba(200, 255, 0, 0.08)" stroke="var(--color--signal)" strokeWidth="1.2" />
+                <rect x="305" y="34" width="115" height="30" rx="2" fill="rgba(55, 226, 132, 0.08)" stroke="var(--color--signal)" strokeWidth="1.2" />
                 <text x="362" y="53" fill="var(--color--signal)" fontSize="8.5" fontFamily="var(--font--family-main)" textAnchor="middle" fontWeight="700" letterSpacing="0.06em">EXPAND [94% ROI]</text>
 
                 {/* Branch 2: OPTIMISE */}
@@ -474,7 +474,7 @@ const STAGES = [
                 </circle>
 
                 {/* Bottom Status Banner */}
-                <rect x="120" y="195" width="200" height="20" rx="2" fill="rgba(200, 255, 0, 0.05)" stroke="rgba(200, 255, 0, 0.2)" />
+                <rect x="120" y="195" width="200" height="20" rx="2" fill="rgba(55, 226, 132, 0.05)" stroke="rgba(55, 226, 132, 0.2)" />
                 <text x="220" y="208" fill="var(--color--signal)" fontSize="7" fontFamily="var(--font--family-mono)" textAnchor="middle" letterSpacing="0.06em">EVIDENCE DETERMINES SCALE OR STOP</text>
             </svg>
         )

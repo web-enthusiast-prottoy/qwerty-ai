@@ -45,7 +45,7 @@ export default function AudienceBentoGrid() {
                                 <rect x="260" y="75" width="60" height="35" rx="2" fill="var(--color--surface)" stroke="var(--color--border)" />
                                 <text x="290" y="96" fill="var(--color--bone)" fontSize="10" textAnchor="middle">Executor</text>
 
-                                <rect x="220" y="125" width="80" height="30" rx="2" fill="rgba(200, 255, 0, 0.05)" stroke="var(--color--signal)" />
+                                <rect x="220" y="125" width="80" height="30" rx="2" fill="rgba(55, 226, 132, 0.05)" stroke="var(--color--signal)" />
                                 <text x="260" y="144" fill="var(--color--signal)" fontSize="10" textAnchor="middle">Validator</text>
 
                                 <path d="M340 100 H400" stroke="var(--color--border)" strokeWidth="1.5" />
@@ -86,7 +86,7 @@ export default function AudienceBentoGrid() {
 
                                 <path d="M238 100 H330" stroke="var(--color--border)" strokeWidth="1.5" />
                                 
-                                <rect x="330" y="65" width="140" height="70" rx="4" fill="rgba(200, 255, 0, 0.03)" stroke="var(--color--signal)" strokeWidth="1.5" />
+                                <rect x="330" y="65" width="140" height="70" rx="4" fill="rgba(55, 226, 132, 0.03)" stroke="var(--color--signal)" strokeWidth="1.5" />
                                 <text x="400" y="96" fill="var(--color--signal)" fontSize="11" fontWeight="bold" textAnchor="middle">100% FACTUAL</text>
                                 <text x="400" y="116" fill="var(--color--ash)" fontSize="10" textAnchor="middle">Proven Audit Log</text>
                             </svg>

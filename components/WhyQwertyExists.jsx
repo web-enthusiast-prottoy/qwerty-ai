@@ -217,7 +217,7 @@ export default function WhyQwertyExists() {
 
                                     {/* Node 3: Output (Commercial ROI) */}
                                     <g transform="translate(370, 40)">
-                                        <rect width="40" height="40" fill="rgba(200, 255, 0, 0.05)" stroke="var(--color--signal)" strokeWidth="1.5" />
+                                        <rect width="40" height="40" fill="rgba(55, 226, 132, 0.05)" stroke="var(--color--signal)" strokeWidth="1.5" />
                                         <path d="M12 26l6-6 4 4 10-10" stroke="var(--color--signal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                                     </g>
                                 </svg>

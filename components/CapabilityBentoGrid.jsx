@@ -25,7 +25,7 @@ export default function CapabilityBentoGrid() {
                                 <rect width="100%" height="100%" fill="url(#grid-agents)" />
 
                                 {/* Flow Connectors */}
-                                <path d="M 70 90 H 120" stroke="rgba(200, 255, 0, 0.3)" strokeWidth="1.5" strokeDasharray="3 3" />
+                                <path d="M 70 90 H 120" stroke="rgba(55, 226, 132, 0.3)" strokeWidth="1.5" strokeDasharray="3 3" />
                                 <path d="M 190 90 C 205 90, 205 50, 220 50" stroke="rgba(240, 237, 232, 0.15)" strokeWidth="1.5" />
                                 <path d="M 190 90 C 205 90, 205 130, 220 130" stroke="rgba(240, 237, 232, 0.15)" strokeWidth="1.5" />
                                 <path d="M 280 50 C 295 50, 295 90, 310 90" stroke="rgba(240, 237, 232, 0.15)" strokeWidth="1.5" />
@@ -52,7 +52,7 @@ export default function CapabilityBentoGrid() {
                                 <text x="250" y="139" fill="var(--color--bone)" fontSize="8" fontFamily="sans-serif" textAnchor="middle">Synthesis</text>
 
                                 {/* Auditor Node */}
-                                <rect x="310" y="70" width="80" height="40" rx="2" fill="var(--color--surface)" stroke="rgba(200, 255, 0, 0.4)" strokeWidth="1" />
+                                <rect x="310" y="70" width="80" height="40" rx="2" fill="var(--color--surface)" stroke="rgba(55, 226, 132, 0.4)" strokeWidth="1" />
                                 <text x="350" y="88" fill="var(--color--signal)" fontSize="7" fontFamily="monospace" textAnchor="middle">AUDITOR</text>
                                 <text x="350" y="99" fill="var(--color--bone)" fontSize="8.5" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle">Deterministic</text>
                             </svg>

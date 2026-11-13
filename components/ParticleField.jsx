@@ -8,7 +8,7 @@ const initParticles = async (engine) => {
     await loadSlim(engine);
 };
 
-export default function ParticleField({ color = "#c8ff00", density = 80 }) {
+export default function ParticleField({ color = "#37e284", density = 80 }) {
     const options = useMemo(() => ({
         fullScreen: {
             enable: false,

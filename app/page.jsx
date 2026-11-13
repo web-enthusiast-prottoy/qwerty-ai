@@ -1,8 +1,7 @@
 'use client';
 
-import React from 'react';
-import ComingSoon from '@/components/ComingSoon';
+import FullHomePage from '@/components/views/HomePage';
 
 export default function Home() {
-    return <ComingSoon />;
+    return <FullHomePage />;
 }

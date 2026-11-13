@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Logo from '@/components/Logo';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -137,14 +138,7 @@ export default function Footer() {
                             {/* Column 1: Brand */}
                             <div className="footer_col footer_col_brand">
                                 <Link href="/" className="nav_brand footer_brand_logo" aria-label="qwertyAI home">
-                                    <span className="nav_logo-mark">
-                                        <span className="nav_logo-q">Q</span>
-                                        <span className="nav_logo-ai">AI</span>
-                                    </span>
-                                    <span className="nav_wordmark">
-                                        <span className="nav_wordmark-text">qwerty</span>
-                                        <span className="nav_wordmark-accent">AI</span>
-                                    </span>
+                                    <Logo variant="full" height={36} />
                                 </Link>
 
                                 <p className="footer_brand_desc">
