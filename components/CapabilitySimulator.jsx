@@ -62,7 +62,7 @@ export default function CapabilitySimulator() {
 
         return {
             latency: `${baseLatency}ms`,
-            cost: `$${baseCost.toFixed(5)}`,
+            cost: `£${baseCost.toFixed(5)}`,
             security: securityStatus
         };
     }, [scenario, routingBias, ragEnabled, piiEnabled]);

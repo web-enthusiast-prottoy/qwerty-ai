@@ -85,9 +85,9 @@ export default function CTA() {
         setFormSubmitted(true);
     };
 
-    const formattedMoney = new Intl.NumberFormat('en-US', {
+    const formattedMoney = new Intl.NumberFormat('en-GB', {
         style: 'currency',
-        currency: 'USD',
+        currency: 'GBP',
         maximumFractionDigits: 0
     }).format(annualMoneySaved);
 
@@ -201,10 +201,10 @@ export default function CTA() {
 
                                         {/* Step 3: Average Hourly Cost Input */}
                                         <div className="cta_calc_group">
-                                            <div className="cta_step_tag">03 / AVERAGE HOURLY RATE ($/HR)</div>
+                                            <div className="cta_step_tag">03 / AVERAGE HOURLY RATE (£/HR)</div>
                                             <div className="cta_rate_input_wrapper">
                                                 <div className="cta_rate_input_box">
-                                                    <span className="cta_currency_symbol">$</span>
+                                                    <span className="cta_currency_symbol">£</span>
                                                     <input
                                                         id="hourly-rate-input"
                                                         type="number"
@@ -226,7 +226,7 @@ export default function CTA() {
                                                             onClick={() => setHourlyRate(rate)}
                                                             className={`cta_rate_preset_pill ${hourlyRate === rate ? 'is-active' : ''}`}
                                                         >
-                                                            ${rate}/hr
+                                                            £{rate}/hr
                                                         </button>
                                                     ))}
                                                 </div>
@@ -382,7 +382,7 @@ export default function CTA() {
                                         Start a conversation
                                     </h3>
                                     <p className="cta_modal_sub">
-                                        Calculated potential: <strong className="text-signal">{formattedMoney} / yr</strong> ({formattedHours} hrs saved/yr for a team of {teamSize} @ ${hourlyRate || 60}/hr).
+                                        Calculated potential: <strong className="text-signal">{formattedMoney} / yr</strong> ({formattedHours} hrs saved/yr for a team of {teamSize} @ £{hourlyRate || 60}/hr).
                                     </p>
                                 </div>
 
@@ -430,7 +430,7 @@ export default function CTA() {
                                         <textarea
                                             id="form-message"
                                             rows={3}
-                                            placeholder={`We have ${teamSize} people spending ~${weeklyHours} hrs/week on repetitive work @ $${hourlyRate || 60}/hr...`}
+                                            placeholder={`We have ${teamSize} people spending ~${weeklyHours} hrs/week on repetitive work @ £${hourlyRate || 60}/hr...`}
                                             value={formData.message}
                                             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                                             className="cta_form_textarea"
