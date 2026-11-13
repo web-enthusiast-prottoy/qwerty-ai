@@ -142,8 +142,8 @@ export default function CTA() {
                                                     className={`cta_focus_pill ${selectedFocus === 'saas' ? 'is-active' : ''}`}
                                                 >
                                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                                        <line x1="12" y1="1" x2="12" y2="23" />
-                                                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                                        <path d="M18 7a4 4 0 0 0-8 0v10a2 2 0 0 1-2 2h12" />
+                                                        <path d="M6 13h9" />
                                                     </svg>
                                                     <span>Money (Tools/Spend)</span>
                                                 </button>
