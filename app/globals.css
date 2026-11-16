@@ -2639,12 +2639,30 @@ a {
     display: flex;
     align-items: center;
     gap: var(--space--16);
+    flex-wrap: wrap;
 }
 
 .footer_copyright {
     font-size: var(--text-size--tiny);
     color: var(--color--ash);
     letter-spacing: var(--tracking--wider);
+}
+
+.footer_enterprise {
+    font-size: var(--text-size--tiny);
+    color: var(--color--ash);
+    letter-spacing: var(--tracking--wider);
+}
+
+.footer_enterprise_link {
+    color: var(--color--bone);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+}
+
+.footer_enterprise_link:hover {
+    color: var(--color--signal);
 }
 
 .footer_bottom_center {
@@ -2698,6 +2716,10 @@ a {
     .footer_col_brand,
     .footer_col_connect {
         grid-column: span 1;
+    }
+
+    .footer_bottom_left {
+        gap: var(--space--8);
     }
 
     .footer_bottom_center {

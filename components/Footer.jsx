@@ -245,6 +245,17 @@ export default function Footer() {
                                 <span className="footer_copyright">
                                     © {new Date().getFullYear()} qwerty AI LTD. ALL RIGHTS RESERVED.
                                 </span>
+                                <span className="footer_legal_sep">•</span>
+                                <span className="footer_enterprise">
+                                    A <a 
+                                        href="https://maidstonedigital.co.uk/" 
+                                        target="_blank" 
+                                        rel="noopener noreferrer" 
+                                        className="footer_enterprise_link"
+                                    >
+                                        Maidstone Digital
+                                    </a> enterprise
+                                </span>
                             </div>
 
                             <div className="footer_bottom_center">
